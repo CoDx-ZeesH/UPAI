@@ -1,152 +1,8 @@
 'use client';
 
-import styled from '@emotion/styled';
-
-const SectionContainer = styled.section`
-  border-bottom: 1px solid #e5e5e5;
-  background-color: var(--color-background);
-`;
-
-const LargeTextSection = styled.div`
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  border-bottom: 1px solid #e5e5e5;
-  
-  @media (max-width: 1024px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const TitleBox = styled.div`
-  padding: 4rem 2rem;
-  border-right: 1px solid #e5e5e5;
-  h2 {
-    font-family: var(--font-display);
-    font-size: 6vw;
-    line-height: 1;
-    text-transform: uppercase;
-    color: var(--color-foreground);
-  }
-`;
-
-const SubTickBox = styled.div`
-  padding: 4rem 2rem;
-  border-right: 1px solid #e5e5e5;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  
-  h3 {
-    font-family: var(--font-mono);
-    font-size: 1.5rem;
-    font-weight: 700;
-  }
-  p {
-    font-family: var(--font-mono);
-    color: #666;
-    margin-top: 0.5rem;
-  }
-`;
-
-const ControlsBox = styled.div`
-  background: #f9f9f9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  font-size: 2rem;
-  
-  button {
-    width: 60px;
-    height: 60px;
-    border: 1px solid #e5e5e5;
-    background: white;
-    cursor: pointer;
-    transition: all 0.2s;
-    &:hover { background: #eee; }
-  }
-`;
-
-const TeamGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  
-  @media (max-width: 1200px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  @media (max-width: 600px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const TeamCard = styled.div`
-  border-right: 1px solid #e5e5e5;
-  border-bottom: 1px solid #e5e5e5;
-  padding: 2rem;
-  background: white;
-  text-align: center;
-  
-  h4 {
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 1.1rem;
-    margin-bottom: 0.5rem;
-  }
-  
-  span {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    color: #666;
-    display: block;
-    margin-bottom: 2rem;
-  }
-`;
-
-const ImageContainer = styled.div`
-  width: 100%;
-  aspect-ratio: 1;
-  background: #eee;
-  margin-bottom: 1.5rem;
-  position: relative;
-  overflow: hidden;
-  
-  /* Corner accents */
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 10px;
-    height: 10px;
-    border-bottom: 2px solid var(--color-primary);
-    border-left: 2px solid var(--color-primary);
-  }
-  &::before {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 10px;
-    height: 10px;
-    border-bottom: 2px solid var(--color-primary);
-    border-right: 2px solid var(--color-primary);
-  }
-`;
-
-const BioLink = styled.a`
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--color-foreground);
-  cursor: pointer;
-  
-  &:after {
-    content: ' +';
-    color: var(--color-primary);
-  }
-`;
+import { motion } from 'framer-motion';
+import { useState } from 'react';
+import AnimatedSection1 from './ui/AnimatedSection1';
 
 const TEAM_MEMBERS = [
   { name: 'Dr. Emily Carter', role: 'Head Judge - MIT' },
@@ -156,33 +12,54 @@ const TEAM_MEMBERS = [
 ];
 
 export default function Team() {
-  return (
-    <SectionContainer>
-      <LargeTextSection>
-        <TitleBox><h2>Organizers</h2></TitleBox>
-        <SubTickBox>
-          <h3>By Students</h3>
-          <p>For Students</p>
-        </SubTickBox>
-        <ControlsBox>
-          <button>‹</button>
-          <button>›</button>
-        </ControlsBox>
-      </LargeTextSection>
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
-      <TeamGrid>
+  return (
+    <section className="bg-black border-b border-neon overflow-hidden text-white">
+      <AnimatedSection1 className="grid grid-cols-1 lg:grid-cols-[2fr_1fr_1fr] border-b border-neon">
+        <div className="p-16 border-r border-neon flex items-center">
+          <h2 className="font-display text-[6vw] leading-none uppercase text-white">
+            Organizers
+          </h2>
+        </div>
+        <div className="p-16 border-r border-neon flex flex-col justify-center">
+          <h3 className="font-mono text-2xl font-bold mb-2">By Students</h3>
+          <p className="font-mono text-gray-500">For Students</p>
+        </div>
+        <div className="bg-white/5 flex items-center justify-center gap-8 text-2xl">
+          <button className="w-16 h-16 border border-neon hover:bg-white/10 transition-colors flex items-center justify-center rounded-lg">‹</button>
+          <button className="w-16 h-16 border border-neon hover:bg-white/10 transition-colors flex items-center justify-center rounded-lg">›</button>
+        </div>
+      </AnimatedSection1>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
         {TEAM_MEMBERS.map((member, i) => (
-          <TeamCard key={i}>
-            <h4>{member.name}</h4>
-            <span>{member.role}</span>
-            <ImageContainer>
-              {/* Placeholder for grayscale image */}
-              <div className="w-full h-full bg-gradient-to-tr from-gray-200 to-gray-400 grayscale" />
-            </ImageContainer>
-            <BioLink>Bio</BioLink>
-          </TeamCard>
+          <AnimatedSection1
+            key={i}
+            delay={i * 0.1}
+            className="border-r border-b lg:border-b-0 border-neon p-8 flex flex-col items-center text-center group hover:bg-white/5 transition-all duration-300"
+          >
+            <h4 className="font-mono font-bold text-xl mb-2 group-hover:text-primary transition-colors">{member.name}</h4>
+            <span className="font-mono text-xs text-gray-500 uppercase tracking-widest mb-8">{member.role}</span>
+
+            <div className="w-full aspect-square bg-white/5 mb-6 relative overflow-hidden rounded-lg group-hover:shadow-[0_0_30px_rgba(0,112,243,0.2)] transition-shadow">
+              <img
+                src={`https://images.unsplash.com/photo-${['1507003211169-0a1dd7228f2d', '1500648767791-00dcc994a43e', '1494790108377-be9c29b29330', '1519085360753-af0119f7cbe7'][i]}?auto=format&fit=crop&w=400&q=80`}
+                alt={member.name}
+                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+              />
+
+              {/* Corner accents */}
+              <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            </div>
+
+            <button className="font-mono text-sm font-bold uppercase text-white group-hover:text-secondary cursor-pointer transition-colors">
+              Bio <span className="text-primary">+</span>
+            </button>
+          </AnimatedSection1>
         ))}
-      </TeamGrid>
-    </SectionContainer>
+      </div>
+    </section>
   );
 }

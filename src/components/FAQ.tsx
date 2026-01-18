@@ -1,127 +1,8 @@
 'use client';
 
-import styled from '@emotion/styled';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-
-const SectionContainer = styled.section`
-  border-bottom: 1px solid #e5e5e5;
-  background-color: var(--color-background);
-`;
-
-const HeaderGrid = styled.div`
-  display: grid;
-  grid-template-columns: 300px 300px 1fr;
-  min-height: 250px;
-  border-bottom: 1px solid #e5e5e5;
-  
-  @media (max-width: 1024px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const TitleBox = styled.div`
-  border-right: 1px solid #e5e5e5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem;
-  
-  h2 {
-    font-family: var(--font-display);
-    font-size: 5rem;
-    text-transform: uppercase;
-  }
-
-  @media (max-width: 1024px) { border-right: none; border-bottom: 1px solid #e5e5e5; }
-`;
-
-const IconBox = styled.div`
-  border-right: 1px solid #e5e5e5;
-  background: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  
-  /* Placeholder 3D shape */
-  .shape {
-    font-size: 5rem;
-  }
-
-  @media (max-width: 1024px) { border-right: none; border-bottom: 1px solid #e5e5e5; }
-`;
-
-const DescriptionBox = styled.div`
-  padding: 3rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  
-  h3 {
-    font-family: var(--font-mono);
-    font-size: 1.5rem;
-    margin-bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    
-    &:before { content: '■'; font-size: 0.8em; }
-  }
-  
-  p {
-    font-family: var(--font-mono);
-    color: #666;
-  }
-`;
-
-const QuestionsList = styled.div`
-  background: var(--color-background);
-`;
-
-const QuestionItem = styled.div`
-  border-bottom: 1px solid #e5e5e5;
-  
-  button {
-    width: 100%;
-    padding: 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    text-align: left;
-    font-family: var(--font-mono);
-    font-size: 1rem;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    transition: background 0.2s;
-    
-    &:hover {
-      background: rgba(255,255,255,0.5);
-    }
-  }
-`;
-
-const PlusButton = styled.span<{ isOpen: boolean }>`
-  width: 40px;
-  height: 40px;
-  background: var(--color-primary);
-  color: white;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.5rem;
-  transition: transform 0.3s;
-  transform: ${({ isOpen }) => isOpen ? 'rotate(45deg)' : 'rotate(0)'};
-`;
-
-const Answer = styled(motion.div)`
-  overflow: hidden;
-  padding: 0 2rem;
-  color: #666;
-  font-family: var(--font-sans);
-  line-height: 1.6;
-`;
+import AnimatedSection1 from './ui/AnimatedSection1';
 
 const FAQ_ITEMS = [
   { q: "When and where is UPAI?", a: "The hackathon takes place on October 15-17, 2026, at the Grand Tech Arena in San Francisco. Virtual participation is also available." },
@@ -140,39 +21,52 @@ export default function FAQ() {
   };
 
   return (
-    <SectionContainer>
-      <HeaderGrid>
-        <TitleBox><h2>FAQ</h2></TitleBox>
-        <IconBox>
-          <div className="shape">🕸️</div>
-        </IconBox>
-        <DescriptionBox>
-          <h3>Most Common Questions</h3>
-          <p>No worries, here you can find all the answers</p>
-        </DescriptionBox>
-      </HeaderGrid>
+    <section className="bg-black border-b border-neon text-white">
+      <AnimatedSection1 className="grid grid-cols-1 lg:grid-cols-[300px_300px_1fr] min-h-[250px] border-b border-neon">
+        <div className="border-r border-b lg:border-b-0 border-neon flex items-center justify-center p-8 bg-black">
+          <h2 className="font-display text-5xl md:text-7xl uppercase">FAQ</h2>
+        </div>
+        <div className="border-r border-b lg:border-b-0 border-neon flex items-center justify-center bg-white/5">
+          <div className="text-6xl animate-pulse">🕸️</div>
+        </div>
+        <div className="p-12 flex flex-col justify-center">
+          <h3 className="font-mono text-2xl mb-2 flex items-center gap-2">
+            <span className="text-primary text-sm">■</span> Most Common Questions
+          </h3>
+          <p className="font-mono text-gray-500">No worries, here you can find all the answers.</p>
+        </div>
+      </AnimatedSection1>
 
-      <QuestionsList>
+      <div className="bg-black">
         {FAQ_ITEMS.map((item, i) => (
-          <QuestionItem key={i}>
-            <button onClick={() => toggle(i)}>
-              {item.q}
-              <PlusButton isOpen={openIndex === i}>+</PlusButton>
+          <AnimatedSection1 key={i} delay={i * 0.05} className="border-b border-neon group">
+            <button
+              onClick={() => toggle(i)}
+              className="w-full p-8 flex items-center justify-between text-left font-mono text-lg hover:bg-white/5 transition-colors focus:outline-none"
+            >
+              <span className="group-hover:text-primary transition-colors">{item.q}</span>
+              <div className={`w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-300 ${openIndex === i ? 'bg-primary rotate-45' : 'bg-white/10 group-hover:bg-white/20'}`}>
+                <span className="text-2xl leading-none mb-1">+</span>
+              </div>
             </button>
             <AnimatePresence>
               {openIndex === i && (
-                <Answer
-                  initial={{ height: 0, opacity: 0, marginBottom: 0 }}
-                  animate={{ height: 'auto', opacity: 1, marginBottom: '2rem' }}
-                  exit={{ height: 0, opacity: 0, marginBottom: 0 }}
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  className="overflow-hidden"
                 >
-                  {item.a}
-                </Answer>
+                  <div className="p-8 pt-0 text-gray-400 font-sans leading-relaxed max-w-3xl">
+                    {item.a}
+                  </div>
+                </motion.div>
               )}
             </AnimatePresence>
-          </QuestionItem>
+          </AnimatedSection1>
         ))}
-      </QuestionsList>
-    </SectionContainer>
+      </div>
+    </section>
   );
 }
+

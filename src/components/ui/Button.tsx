@@ -1,70 +1,34 @@
 'use client';
 
-import styled from '@emotion/styled';
-import { css } from '@emotion/react';
+import { ButtonHTMLAttributes, ReactNode } from 'react';
 
 type ButtonVariant = 'primary' | 'secondary' | 'outline';
 
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
+  children: ReactNode;
 }
 
-const ButtonContainer = styled.button<{ variant: ButtonVariant }>`
-  font-family: var(--font-display), sans-serif;
-  font-weight: 600;
-  text-transform: uppercase;
-  padding: 0.75rem 1.5rem;
-  font-size: 0.875rem;
-  letter-spacing: 0.05em;
-  transition: all 0.3s ease;
-  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
-  border: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+export default function Button({ children, variant = 'primary', className = '', ...props }: ButtonProps) {
+  const baseStyles = "font-display font-semibold uppercase px-6 py-3 text-sm tracking-wider transition-all duration-300 relative group overflow-hidden";
 
-  ${({ variant }) => {
-    switch (variant) {
-      case 'primary':
-        return css`
-          background-color: var(--color-primary);
-          color: white;
-          &:hover {
-            opacity: 0.9;
-            transform: translateY(-1px);
-          }
-        `;
-      case 'secondary':
-        return css`
-          background-color: #1a1a1a;
-          color: white;
-          &:hover {
-            background-color: #333;
-          }
-        `;
-      case 'outline':
-        return css`
-          background-color: transparent;
-          border: 1px solid #1a1a1a;
-          color: var(--color-foreground);
-          clip-path: none; /* Borders don't work well with clip-path on button directly without wrapper */
-          border-radius: 4px; /* Fallback for outline */
-          &:hover {
-            background-color: var(--color-foreground);
-            color: var(--color-background);
-          }
-        `;
-      default:
-        return '';
-    }
-  }}
-`;
+  const variants = {
+    primary: "bg-primary text-white hover:opacity-90 active:scale-95 clip-path-cyber",
+    secondary: "bg-surface text-white hover:bg-white/10 border border-white/10",
+    outline: "bg-transparent border border-white/20 text-white hover:bg-white hover:text-black",
+  };
 
-export default function Button({ children, variant = 'primary', ...props }: ButtonProps) {
+  // Custom clip-path class logic or inline style
+  const clipPathStyle = variant === 'primary' ? { clipPath: 'polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px)' } : {};
+
   return (
-    <ButtonContainer variant={variant} {...props}>
+    <button
+      className={`${baseStyles} ${variants[variant]} ${className}`}
+      style={clipPathStyle}
+      {...props}
+    >
       {children}
-    </ButtonContainer>
+    </button>
   );
 }
+

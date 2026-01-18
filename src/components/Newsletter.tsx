@@ -1,88 +1,41 @@
 'use client';
 
-import styled from '@emotion/styled';
 import Button from './ui/Button';
-
-const SectionContainer = styled.section`
-  border-bottom: 1px solid #e5e5e5;
-  background-color: var(--color-background);
-  display: grid;
-  grid-template-columns: 1fr 300px;
-  min-height: 200px;
-  
-  @media (max-width: 1024px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const FormSection = styled.div`
-  padding: 4rem;
-  border-right: 1px solid #e5e5e5;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  
-  h3 {
-    font-family: var(--font-mono);
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 2rem;
-  }
-`;
-
-const InputGroup = styled.div`
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid #e5e5e5;
-  padding-bottom: 1rem;
-  
-  input {
-    flex: 1;
-    border: none;
-    background: transparent;
-    font-family: var(--font-mono);
-    font-size: 1.2rem;
-    color: var(--color-foreground);
-    outline: none;
-    
-    &::placeholder {
-      color: #999;
-    }
-  }
-`;
-
-const Sidebar = styled.div`
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  background: #f9f9f9;
-  text-align: right;
-  
-  span {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: #999;
-    margin-bottom: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-`;
+import AnimatedSection1 from './ui/AnimatedSection1';
 
 export default function Newsletter() {
-    return (
-        <SectionContainer>
-            <FormSection>
-                <h3>Subscribe to be in touch*</h3>
-                <InputGroup>
-                    <input type="email" placeholder="Your e-mail" />
-                </InputGroup>
-            </FormSection>
-            <Sidebar>
-                <span>*ONLY VALUABLE RESOURCES</span>
-                <Button>SUBSCRIBE</Button>
-            </Sidebar>
-        </SectionContainer>
-    );
+  return (
+    <section className="border-b border-neon text-white overflow-hidden">
+      <AnimatedSection1 className="grid grid-cols-1 lg:grid-cols-[1fr_300px] min-h-[250px]">
+        {/* Form Section */}
+        <div className="p-16 flex flex-col justify-center border-r border-neon relative">
+          <div className="absolute inset-0 bg-white/5 opacity-0 hover:opacity-100 transition-opacity duration-500" />
+
+          <h3 className="font-mono text-xl font-bold mb-8 relative z-10">
+            Subscribe to be in touch<span className="text-primary">*</span>
+          </h3>
+
+          <div className="relative z-10 group">
+            <input
+              type="email"
+              placeholder="Your e-mail"
+              className="w-full bg-transparent border-b border-neon py-4 font-mono text-xl text-white outline-none focus:border-primary transition-colors placeholder:text-gray-600"
+            />
+            <div className="absolute bottom-0 left-0 w-0 h-[1px] bg-primary transition-all duration-300 group-focus-within:w-full" />
+          </div>
+        </div>
+
+        {/* Sidebar */}
+        <div className="bg-white/5 p-8 flex flex-col items-center justify-center text-center gap-6 border-t lg:border-t-0 border-neon relative group">
+          <span className="font-mono text-xs text-gray-500 uppercase tracking-widest">
+            *Only valuable resources
+          </span>
+          <Button variant="primary" className="w-full glow-blue">SUBSCRIBE</Button>
+
+          <div className="absolute inset-0 border border-white/0 group-hover:border-neon transition-colors pointer-events-none" />
+        </div>
+      </AnimatedSection1>
+    </section>
+  );
 }
+

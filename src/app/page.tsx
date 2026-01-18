@@ -7,15 +7,19 @@ import FAQ from "@/components/FAQ";
 import News from "@/components/News";
 import Newsletter from "@/components/Newsletter";
 import Footer from "@/components/Footer";
+import SectionConnector from "@/components/SectionConnector";
+import CurtainOpening from "@/components/ui/CurtainOpening";
 
 export default function Home() {
   return (
     <div className="flex flex-col w-full">
+      <CurtainOpening />
       <Hero />
       <Features />
       <MediaPresence />
       <Testimonials />
       <Team />
+      <SectionConnector />
       <FAQ />
       <News />
       <Newsletter />
@@ -23,3 +27,4 @@ export default function Home() {
     </div>
   );
 }
+

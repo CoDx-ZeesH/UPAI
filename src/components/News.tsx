@@ -1,201 +1,84 @@
 'use client';
 
-import styled from '@emotion/styled';
-
-const SectionContainer = styled.section`
-  border-bottom: 1px solid #e5e5e5;
-  background-color: var(--color-background);
-`;
-
-const LargeTextSection = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 4rem 2rem;
-  border-bottom: 1px solid #e5e5e5;
-  
-  h2 {
-    font-family: var(--font-display);
-    font-size: 6vw;
-    line-height: 1;
-    text-transform: uppercase;
-    color: var(--color-foreground);
-    max-width: 800px;
-  }
-`;
-
-const NewsGrid = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 600px;
-  
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const NewsCard = styled.div`
-  border-right: 1px solid #e5e5e5;
-  border-bottom: 1px solid #e5e5e5;
-  padding: 3rem;
-  background: white;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  transition: background 0.3s;
-  
-  &:hover {
-    background: #fcfcfc;
-  }
-  
-  /* Corner indicator */
-  &::before {
-    content: '↓';
-    position: absolute;
-    top: 2rem;
-    right: 2rem;
-    font-size: 1.5rem;
-    color: #999;
-  }
-`;
-
-const NewsImage = styled.div`
-  width: 100%;
-  height: 300px;
-  background: #f0f0f0;
-  border-radius: 12px;
-  margin-bottom: 2rem;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  
-  &::after {
-    content: '📰';
-    font-size: 4rem;
-    opacity: 0.5;
-  }
-`;
-
-const NewsContent = styled.div`
-  h3 {
-    font-family: var(--font-mono);
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1.4;
-    margin-bottom: 1rem;
-    min-height: 3em;
-  }
-  
-  p {
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-    color: #666;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-`;
-
-const VisitLink = styled.div`
-  border-left: 1px solid #e5e5e5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  padding: 2rem;
-  
-  span {
-    font-family: var(--font-mono);
-    margin-bottom: 1rem;
-    font-size: 0.9rem;
-  }
-  
-  button {
-    width: 50px;
-    height: 50px;
-    background: black;
-    color: white;
-    border: none;
-    cursor: pointer;
-    font-size: 1.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.2s;
-    
-    &:hover {
-      transform: translateX(5px);
-    }
-  }
-`;
-
-/* 
-  Layout Logic:
-  - Top row: Large Text ("LATEST NEWS") + "Visit our blog" box
-  - Bottom row: Grid of 2 NewsCards
-*/
-
-const TopRow = styled.div`
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  border-bottom: 1px solid #e5e5e5;
-  
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
-`;
+import { motion } from 'framer-motion';
+import Button from './ui/Button';
+import AnimatedSection1 from './ui/AnimatedSection1';
 
 const NEWS_ITEMS = [
-    {
-        title: "From Classroom to Startup: How Team 'Alpha' Secured Pre-Seed Funding",
-        author: "Jayson Burgess",
-        date: "October 13, 2025"
-    },
-    {
-        title: "The Truth About EdTech: Why Most Gamification Fails (and How to Fix It)",
-        author: "Jayson Burgess",
-        date: "August 19, 2025"
-    }
+  {
+    date: 'OCT 12, 2026',
+    title: 'Announcing UPAI 2.0: The Future of Agentic AI',
+    category: 'Product'
+  },
+  {
+    date: 'SEP 28, 2026',
+    title: 'Join us at the World EdTech Summit in London',
+    category: 'Events'
+  },
+  {
+    date: 'SEP 15, 2026',
+    title: 'How AI Tutors are reshaping personalized learning',
+    category: 'Blog'
+  }
 ];
 
 export default function News() {
-    return (
-        <SectionContainer>
-            <TopRow>
-                <LargeTextSection style={{ borderBottom: 'none' }}>
-                    <h2>HACKATHON UPDATES</h2>
-                </LargeTextSection>
-                <VisitLink>
-                    <span>Visit our blog</span>
-                    <button>→</button>
-                </VisitLink>
-            </TopRow>
+  return (
+    <section className="bg-black border-b border-neon text-white overflow-hidden">
+      <AnimatedSection1 className="grid grid-cols-1 lg:grid-cols-[1fr_400px]">
 
-            <NewsGrid>
-                {NEWS_ITEMS.map((item, i) => (
-                    <NewsCard key={i}>
-                        <div>
-                            <NewsImage />
-                            <NewsContent>
-                                <h3>{item.title}</h3>
-                            </NewsContent>
-                        </div>
-                        <NewsContent>
-                            <p>
-                                <span className="w-6 h-6 bg-gray-300 rounded-full inline-block" />
-                                by {item.author}
-                            </p>
-                            <div className="flex justify-between w-full mt-4 text-xs text-gray-400 font-mono uppercase">
-                                <span>Announcements</span>
-                                <span>{item.date}</span>
-                            </div>
-                        </NewsContent>
-                    </NewsCard>
-                ))}
-            </NewsGrid>
-        </SectionContainer>
-    );
+        {/* Left Side: News List */}
+        <div className="border-r border-neon">
+          <div className="p-8 border-b border-neon">
+            <h2 className="font-display text-4xl uppercase">Latest Updates</h2>
+          </div>
+
+          <div className="flex flex-col">
+            {NEWS_ITEMS.map((item, i) => (
+              <div key={i} className="group border-b border-neon p-8 hover:bg-white/5 transition-colors cursor-pointer flex flex-col gap-2">
+                <div className="w-full h-48 bg-gray-900 rounded border border-neon mb-4 overflow-hidden relative">
+                  <img
+                    src={`https://images.unsplash.com/photo-${['1504384308090-c54be98527f6', '1552664730-d307ca884978', '1488190213531-1613535 cc56c'][i]}?auto=format&fit=crop&w=400&q=80`}
+                    alt={item.title}
+                    className="w-full h-full object-cover opacity-60 group-hover:opacity-90 group-hover:scale-105 transition-all duration-500"
+                  />
+                </div>
+                <div className="flex items-center justify-between text-xs font-mono text-gray-500 uppercase tracking-widest">
+                  <span>{item.date}</span>
+                  <span className="text-secondary border border-secondary/20 px-2 py-1 rounded bg-secondary/10">{item.category}</span>
+                </div>
+                <h3 className="text-xl font-bold font-display group-hover:text-primary transition-colors pr-8">
+                  {item.title}
+                </h3>
+                <div className="w-8 h-8 rounded-full border border-neon flex items-center justify-center mt-4 opacity-0 group-hover:opacity-100 transition-all -translate-x-4 group-hover:translate-x-0">
+                  <span>→</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Side: Image/CTA */}
+        <div className="bg-white/5 p-8 flex flex-col justify-between relative overflow-hidden group">
+          <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-20" />
+
+          <div className="relative z-10">
+            <span className="font-mono text-xs text-primary bg-black/50 border border-primary/50 px-2 py-1 rounded mb-4 inline-block">FEATURED</span>
+            <h3 className="font-display text-3xl font-bold mb-4">The Hacker's Guide to AI Agents</h3>
+            <p className="font-mono text-sm text-gray-400 mb-8">
+              Learn how to build autonomous agents that can reason, code, and deploy applications.
+            </p>
+          </div>
+
+          <div className="relative z-10 mt-auto">
+            <Button className="w-full">Read Article</Button>
+          </div>
+
+          {/* Hover Effect */}
+          <div className="absolute -bottom-20 -right-20 w-64 h-64 bg-primary/20 blur-[100px] rounded-full group-hover:opacity-100 transition-opacity opacity-50 pointer-events-none" />
+        </div>
+
+      </AnimatedSection1>
+    </section>
+  );
 }

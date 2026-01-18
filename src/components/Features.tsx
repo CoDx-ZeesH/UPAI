@@ -1,195 +1,94 @@
 'use client';
 
-import styled from '@emotion/styled';
+import { motion } from 'framer-motion';
 import Button from './ui/Button';
-
-const SectionContainer = styled.section`
-  border-bottom: 1px solid #e5e5e5;
-  background-color: var(--color-background);
-`;
-
-const LargeTextSection = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 4rem 2rem;
-  border-bottom: 1px solid #e5e5e5;
-  position: relative;
-  overflow: hidden;
-
-  h2 {
-    font-family: var(--font-display);
-    font-size: 8vw;
-    line-height: 1;
-    text-transform: uppercase;
-    color: var(--color-foreground);
-  }
-  
-  /* Corner indicator */
-  &::after {
-    content: '◎';
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    font-size: 1.5rem;
-    color: #999;
-  }
-`;
-
-const ContentGrid = styled.div`
-  display: grid;
-  grid-template-columns: 300px 300px 1fr;
-  min-height: 500px;
-  
-  @media (max-width: 1200px) {
-    grid-template-columns: 1fr 1fr;
-  }
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const FeatureColumn = styled.div`
-  border-right: 1px solid #e5e5e5;
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  
-  h3 {
-    font-family: var(--font-mono); 
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    
-    &::before {
-      content: '■';
-      font-size: 0.8em;
-    }
-  }
-
-  p {
-    font-family: var(--font-sans);
-    color: #666;
-    margin-bottom: 2rem;
-  }
-`;
-
-const ListContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-`;
-
-const ListItem = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem;
-  background: #f9f9f9;
-  border: 1px solid transparent;
-  transition: all 0.2s;
-  cursor: pointer;
-  
-  font-family: var(--font-mono);
-  font-weight: 600;
-  
-  &:hover {
-    background: #fff;
-    border-color: #e5e5e5;
-    transform: translateX(5px);
-  }
-
-  /* Tick icon approximation */
-  &::before {
-    content: '✔';
-    color: var(--color-primary);
-    margin-right: 0.5rem;
-  }
-`;
-
-const InfoCard = styled.div`
-  border: 1px solid #e5e5e5;
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  background: white;
-  margin-top: 1rem;
-  border-radius: 20px;
-  
-  img {
-    margin-bottom: 1rem;
-    width: 64px;
-    height: 64px;
-    object-fit: contain;
-  }
-`;
-
-const ImagePlaceholder = styled.div`
-  width: 100%;
-  height: 100%;
-  min-height: 400px;
-  background: #f0f0f0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 20px;
-  position: relative;
-  
-  &::after {
-    content: '🧪';
-    font-size: 5rem;
-  }
-`;
+import AnimatedSection1 from './ui/AnimatedSection1';
 
 export default function Features() {
   return (
-    <SectionContainer>
-      <LargeTextSection>
-        <h2>Hackathon Tracks</h2>
-      </LargeTextSection>
+    <section className="relative bg-black border-b border-neon overflow-hidden">
+      {/* Large Text Header */}
+      <AnimatedSection1 className="px-8 py-16 border-b border-neon relative">
+        <h2 className="font-display text-[8vw] leading-none text-white uppercase opacity-90">
+          Hackathon <span className="text-secondary">Tracks</span>
+        </h2>
+        <div className="absolute top-8 right-8 text-white/20 text-2xl animate-pulse">◎</div>
+      </AnimatedSection1>
 
-      <ContentGrid>
-        <FeatureColumn>
+      {/* Content Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 min-h-[600px]">
+        {/* Column 1: Tracks List */}
+        <AnimatedSection1 delay={0.1} className="p-8 border-r border-neon flex flex-col justify-between group hover:bg-white/5 transition-colors duration-500">
           <div>
-            <h3>Building the Future of Learning</h3>
-            <ListContainer>
-              <ListItem>Gamification</ListItem>
-              <ListItem>AI Tutors</ListItem>
-              <ListItem>Accessibility</ListItem>
-              <ListItem>Future of Work</ListItem>
-            </ListContainer>
+            <h3 className="font-mono text-xl font-bold text-primary mb-6 flex items-center gap-2">
+              <span className="text-xs">■</span> Building the Future of Learning
+            </h3>
+            <ul className="flex flex-col gap-3">
+              {['Gamification', 'AI Tutors', 'Accessibility', 'Future of Work'].map((item, i) => (
+                <motion.li
+                  key={item}
+                  whileHover={{ x: 10, color: '#fff' }}
+                  className="font-mono text-lg font-semibold text-gray-400 cursor-pointer flex items-center gap-3 p-2 rounded hover:bg-white/10 transition-all border border-transparent hover:border-neon"
+                >
+                  <span className="text-secondary opacity-0 group-hover:opacity-100 transition-opacity">✔</span>
+                  {item}
+                </motion.li>
+              ))}
+            </ul>
           </div>
-          <Button className="mt-8">View Tracks</Button>
-        </FeatureColumn>
+          <Button variant="outline" className="mt-12 w-full glow-primary">View Tracks</Button>
+        </AnimatedSection1>
 
-        <FeatureColumn style={{ flex: 1.5, background: 'white' }}>
-          <ImagePlaceholder />
-        </FeatureColumn>
+        {/* Column 2: Image Placeholder */}
+        <AnimatedSection1 delay={0.2} className="relative border-r border-neon p-8 flex items-center justify-center bg-white/5 overflow-hidden group">
+          <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
 
-        <FeatureColumn>
+          <motion.div
+            whileHover={{ scale: 1.05, rotate: 2 }}
+            className="relative z-10 w-full h-64 bg-gray-900 rounded-2xl border border-neon flex items-center justify-center shadow-2xl overflow-hidden"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000&auto=format&fit=crop"
+              alt="Lab Mode"
+              className="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity duration-500"
+            />
+            <div className="absolute -bottom-4 right-4 text-xs font-mono text-gray-500 px-2 py-1 border border-neon z-20">
+              LAB_MODE
+            </div>
+          </motion.div>
+        </AnimatedSection1>
+
+        {/* Column 3: Benefits */}
+        <AnimatedSection1 delay={0.3} className="p-8 flex flex-col justify-between hover:bg-white/5 transition-colors duration-500">
           <div>
-            <h3>Unlock Potential</h3>
-            <p>What you get for building</p>
+            <h3 className="font-mono text-xl font-bold text-white mb-2">Unlock Potential</h3>
+            <p className="font-sans text-gray-400 mb-8 max-w-xs">Everything you need to build the next unicorn.</p>
 
             <div className="grid grid-cols-2 gap-4">
-              <InfoCard>
-                <div className="text-4xl mb-4">🧠</div>
-                <span className="font-mono text-sm">Mentorship & Workshops</span>
-              </InfoCard>
-              <InfoCard>
-                <div className="text-4xl mb-4">🏆</div>
-                <span className="font-mono text-sm">Prizes & Grants</span>
-              </InfoCard>
+              {[
+                { icon: "🧠", label: "Mentorship & Workshops" },
+                { icon: "🏆", label: "Prizes & Grants" }
+              ].map((card, idx) => (
+                <motion.div
+                  key={idx}
+                  whileHover={{ y: -5 }}
+                  className="bg-white/5 border border-neon p-6 rounded-2xl flex flex-col items-center text-center hover:border-primary/50 hover:shadow-[0_0_30px_rgba(0,112,243,0.3)] transition-all duration-300"
+                >
+                  <div className="text-4xl mb-3">{card.icon}</div>
+                  <span className="font-mono text-xs text-gray-300 leading-tight">{card.label}</span>
+                </motion.div>
+              ))}
             </div>
           </div>
-        </FeatureColumn>
-      </ContentGrid>
-    </SectionContainer>
+
+          <div className="mt-8 pt-8 border-t border-neon flex justify-between items-end">
+            <span className="font-display text-4xl text-white/20">01</span>
+            <span className="font-mono text-xs text-secondary animate-pulse">REGISTER_NOW</span>
+          </div>
+        </AnimatedSection1>
+      </div>
+    </section>
   );
 }
+

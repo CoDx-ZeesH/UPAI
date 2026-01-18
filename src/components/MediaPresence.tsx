@@ -1,111 +1,7 @@
 'use client';
 
-import styled from '@emotion/styled';
-
-const SectionContainer = styled.section`
-  border-bottom: 1px solid #e5e5e5;
-  background-color: var(--color-background);
-`;
-
-const LargeTextSection = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  padding: 4rem 2rem;
-  border-bottom: 1px solid #e5e5e5;
-  position: relative;
-  overflow: hidden;
-
-  h2 {
-    font-family: var(--font-display);
-    font-size: 8vw;
-    line-height: 1;
-    text-transform: uppercase;
-    color: var(--color-foreground);
-  }
-  
-  /* Corner indicator */
-  &::before {
-    content: '';
-    position: absolute;
-    top: -1px;
-    right: 240px;
-    width: 40px;
-    height: 40px;
-    border-left: 1px solid #e5e5e5;
-    border-bottom: 1px solid #e5e5e5;
-    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5'%3E%3Cpath d='M18 6L6 18M6 6l12 12'/%3E%3C/svg%3E") no-repeat center;
-    background-size: 20px;
-  }
-`;
-
-const MediaGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  
-  @media (max-width: 1200px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  @media (max-width: 600px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const MediaCard = styled.div`
-  border-right: 1px solid #e5e5e5;
-  border-bottom: 1px solid #e5e5e5;
-  padding: 2rem;
-  min-height: 400px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  background: white;
-  transition: background 0.3s;
-  
-  &:hover {
-    background: #fcfcfc;
-  }
-
-  /* Corner markers */
-  &::before {
-    content: '';
-    position: absolute;
-    top: 2rem;
-    left: 1rem;
-    width: 8px;
-    height: 8px;
-    border-top: 1px solid #999;
-    border-left: 1px solid #999;
-  }
-  &::after {
-    content: '';
-    position: absolute;
-    bottom: 2rem;
-    right: 1rem;
-    width: 8px;
-    height: 8px;
-    border-bottom: 1px solid #999;
-    border-right: 1px solid #999;
-  }
-`;
-
-const LogoArea = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 2rem;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.2rem;
-`;
-
-const Quote = styled.p`
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: #666;
-`;
+import { motion } from 'framer-motion';
+import AnimatedSection1 from './ui/AnimatedSection1';
 
 const MEDIA_ITEMS = [
   {
@@ -128,23 +24,38 @@ const MEDIA_ITEMS = [
 
 export default function MediaPresence() {
   return (
-    <SectionContainer>
-      <LargeTextSection>
-        <h2>Sponsors & Partners</h2>
-      </LargeTextSection>
-      <MediaGrid>
+    <section className="bg-black border-b border-neon overflow-hidden">
+      <AnimatedSection1 className="px-8 py-16 border-b border-neon relative">
+        <h2 className="font-display text-[8vw] leading-none text-white uppercase opacity-90">
+          Sponsors <span className="text-secondary">& Partners</span>
+        </h2>
+        <div className="absolute top-8 right-8 w-10 h-10 border-l border-b border-neon bg-[url('/grid.svg')] opacity-50" />
+      </AnimatedSection1>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4">
         {MEDIA_ITEMS.map((item, index) => (
-          <MediaCard key={index}>
-            <LogoArea>
-              {/* Placeholder for SVG icon */}
-              <div className="w-6 h-6 bg-black rounded-full" />
+          <AnimatedSection1
+            key={index}
+            delay={index * 0.1}
+            className="border-r border-b border-neon p-8 min-h-[400px] flex flex-col justify-between bg-black hover:bg-white/5 transition-all group relative"
+          >
+            <div className="flex items-center gap-4 font-display font-bold text-xl text-white mb-8">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-purple-600 shadow-lg" />
               {item.source}
-              <span className="ml-auto text-xl">↗</span>
-            </LogoArea>
-            <Quote>{item.text}</Quote>
-          </MediaCard>
+              <span className="ml-auto text-xl opacity-0 group-hover:opacity-100 transform translate-x-[-10px] group-hover:translate-x-0 transition-all duration-300">↗</span>
+            </div>
+
+            <p className="font-mono text-sm leading-relaxed text-gray-400 group-hover:text-gray-200 transition-colors">
+              {item.text}
+            </p>
+
+            {/* Corner Markers */}
+            <div className="absolute top-8 left-4 w-2 h-2 border-t border-l border-gray-600 opacity-50" />
+            <div className="absolute bottom-8 right-4 w-2 h-2 border-b border-r border-gray-600 opacity-50" />
+          </AnimatedSection1>
         ))}
-      </MediaGrid>
-    </SectionContainer>
+      </div>
+    </section>
   );
 }
+

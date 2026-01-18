@@ -48,3 +48,28 @@ Thumbs.db
 *.mov
 *.wmv
 
+
+# Next.js build
+.next/
+out/
+
+# node
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-error.log*
+
+# Production
+/build
+
+# Environment variables
+.env
+.env*.local
+
+# Vercel
+.vercel
+
+# Typescript
+*.tsbuildinfo
+next-env.d.ts
