@@ -21,32 +21,32 @@ export default function FAQ() {
   };
 
   return (
-    <section className="bg-black border-b border-neon text-white">
-      <AnimatedSection1 className="grid grid-cols-1 lg:grid-cols-[300px_300px_1fr] min-h-[250px] border-b border-neon">
-        <div className="border-r border-b lg:border-b-0 border-neon flex items-center justify-center p-8 bg-black">
-          <h2 className="font-display text-5xl md:text-7xl uppercase">FAQ</h2>
+    <section className="bg-white border-b border-grid text-black">
+      <AnimatedSection1 className="grid grid-cols-1 lg:grid-cols-[300px_300px_1fr] min-h-[250px] border-b border-grid">
+        <div className="border-r border-b lg:border-b-0 border-grid flex items-center justify-center p-8 bg-white">
+          <h2 className="font-display text-7xl uppercase tracking-tighter">FAQ</h2>
         </div>
-        <div className="border-r border-b lg:border-b-0 border-neon flex items-center justify-center bg-white/5">
-          <div className="text-6xl animate-pulse">🕸️</div>
+        <div className="border-r border-b lg:border-b-0 border-grid flex items-center justify-center bg-gray-50">
+          <div className="text-6xl animate-pulse grayscale opacity-50">🕸️</div>
         </div>
-        <div className="p-12 flex flex-col justify-center">
-          <h3 className="font-mono text-2xl mb-2 flex items-center gap-2">
-            <span className="text-primary text-sm">■</span> Most Common Questions
+        <div className="p-12 flex flex-col justify-center bg-surface">
+          <h3 className="font-mono text-xl mb-4 flex items-center gap-2 font-bold uppercase tracking-widest">
+            <span className="w-3 h-3 bg-black"></span> Common Queries
           </h3>
-          <p className="font-mono text-gray-500">No worries, here you can find all the answers.</p>
+          <p className="font-mono text-gray-500 text-sm max-w-md">Everything you need to know about logistics, participation, and submission guidelines.</p>
         </div>
       </AnimatedSection1>
 
-      <div className="bg-black">
+      <div className="bg-white">
         {FAQ_ITEMS.map((item, i) => (
-          <AnimatedSection1 key={i} delay={i * 0.05} className="border-b border-neon group">
+          <AnimatedSection1 key={i} delay={i * 0.05} className="border-b border-grid group">
             <button
               onClick={() => toggle(i)}
-              className="w-full p-8 flex items-center justify-between text-left font-mono text-lg hover:bg-white/5 transition-colors focus:outline-none"
+              className="w-full p-8 flex items-center justify-between text-left font-display text-xl uppercase tracking-tight hover:bg-surface transition-colors focus:outline-none"
             >
               <span className="group-hover:text-primary transition-colors">{item.q}</span>
-              <div className={`w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-300 ${openIndex === i ? 'bg-primary rotate-45' : 'bg-white/10 group-hover:bg-white/20'}`}>
-                <span className="text-2xl leading-none mb-1">+</span>
+              <div className={`w-8 h-8 flex items-center justify-center border border-black/10 rounded-full transition-all duration-300 ${openIndex === i ? 'bg-black text-white rotate-45' : 'bg-transparent text-black group-hover:bg-primary group-hover:text-white'}`}>
+                <span className="text-xl leading-none mb-0.5">+</span>
               </div>
             </button>
             <AnimatePresence>
@@ -55,9 +55,9 @@ export default function FAQ() {
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  className="overflow-hidden"
+                  className="overflow-hidden bg-gray-50"
                 >
-                  <div className="p-8 pt-0 text-gray-400 font-sans leading-relaxed max-w-3xl">
+                  <div className="p-8 pt-0 text-gray-600 font-mono text-xs leading-relaxed max-w-3xl mt-4 border-l-2 border-primary ml-8 pl-6">
                     {item.a}
                   </div>
                 </motion.div>

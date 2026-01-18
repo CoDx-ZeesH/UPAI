@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  /* Default to Dark Mode theme immediately for that "Hacker/Dev" vibe */
-  --background: #000000;
-  --foreground: #ffffff;
-  --primary: #FF671F;
-  /* Bhagva / Saffron */
-  --secondary: #ff0080;
-  /* Neon Pink/Magenta accent */
-  --accent: #f5a623;
-  /* Founders Orange/Yellow */
-  --surface: #111111;
-  --grid-color: rgba(255, 255, 255, 0.15);
+  /* Light Grid Theme - Inspired by ChainGPT Labs */
+  --background: #ffffff;
+  --foreground: #000000;
+  --primary: #FF5500;
+  /* Vibrant Orange */
+  --secondary: #000000;
+  /* Black for secondary elements */
+  --accent: #FFA500;
+  /* Lighter Orange */
+  --surface: #F5F5F5;
+  --grid-color: rgba(0, 0, 0, 0.15);
+  /* More visible black grid lines */
 }
 
 @theme inline {
@@ -47,33 +48,44 @@ body {
   font-family: var(--font-sans), sans-serif;
   overflow-x: hidden;
 
-  /* The "Blueprint" Grid Background */
+  /* The "Blueprint" Grid Background - Light Version */
+  /* Main Grid */
   background-image:
     linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-size: 80px 80px;
+  /* Larger grid blocks like the reference */
+  background-attachment: fixed;
 }
 
-/* Utilities for Glows */
+/* Utilities for Orange Theme */
 .glow-primary {
-  box-shadow: 0 0 20px rgba(255, 103, 31, 0.6);
+  /* Subtle orange shadow, less neon than before */
+  box-shadow: 0 4px 14px 0 rgba(255, 85, 0, 0.39);
 }
 
 .text-glow {
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  /* Removed text glow for cleaner look on light mode or made subtle */
+  text-shadow: none;
+}
+
+.border-grid {
+  border-color: var(--grid-color) !important;
 }
 
 .border-neon {
-  border-color: rgba(255, 255, 255, 0.6) !important;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2), inset 0 0 5px rgba(255, 255, 255, 0.1);
+  /* Retaining class name for compatibility but restyling to solid black/gray */
+  border-color: rgba(0, 0, 0, 0.1) !important;
 }
 
 .card-hoverable {
   transition: all 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: white;
 }
 
 .card-hoverable:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 30px -10px rgba(0, 112, 243, 0.4);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
   border-color: var(--primary);
 }

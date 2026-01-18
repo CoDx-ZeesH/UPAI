@@ -23,13 +23,13 @@ const TESTIMONIALS = [
 
 export default function Testimonials() {
   return (
-    <section className="bg-black border-b border-neon overflow-hidden text-white">
-      <AnimatedSection1 className="flex flex-col md:flex-row items-center justify-between p-8 border-b border-neon">
-        <h2 className="font-display text-[6vw] leading-none uppercase text-white opacity-90">
+    <section className="bg-white border-b border-grid overflow-hidden text-black">
+      <AnimatedSection1 className="flex flex-col md:flex-row items-center justify-between p-10 border-b border-grid bg-surface">
+        <h2 className="font-display text-[5vw] leading-none uppercase text-black tracking-tighter">
           Participant <span className="text-primary">Stories</span>
         </h2>
-        <p className="font-mono text-lg font-bold mt-4 md:mt-0 max-w-xs flex items-center gap-2 text-gray-400">
-          <span className="text-secondary">■</span> Hear from past winners
+        <p className="font-mono text-sm font-bold mt-4 md:mt-0 max-w-xs flex items-center gap-2 text-gray-500 uppercase">
+          <span className="w-2 h-2 bg-primary"></span> Hear from past winners
         </p>
       </AnimatedSection1>
 
@@ -38,10 +38,10 @@ export default function Testimonials() {
           <AnimatedSection1
             key={i}
             delay={i * 0.1}
-            className="border-r border-b lg:border-b-0 border-neon p-8 min-h-[500px] flex flex-col justify-between relative group hover:bg-white/5 transition-colors"
+            className="border-r border-b lg:border-b-0 border-grid p-8 min-h-[400px] flex flex-col justify-between relative group hover:bg-gray-50 transition-colors"
           >
             <div className="flex items-center gap-4 mb-8">
-              <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-gray-800 to-black border border-neon overflow-hidden relative">
+              <div className="w-16 h-16 rounded-none bg-gray-200 border border-black overflow-hidden relative grayscale group-hover:grayscale-0 transition-all">
                 <img
                   src={`https://images.unsplash.com/photo-${['1438761681033-6461ffad8d80', '1500648767791-00dcc994a43e', '1494790108377-be9c29b29330'][i]}?auto=format&fit=crop&w=100&q=80`}
                   alt={t.name}
@@ -49,34 +49,32 @@ export default function Testimonials() {
                 />
               </div>
               <div className="flex flex-col">
-                <strong className="font-mono text-lg">{t.name}</strong>
-                <span className="font-sans text-sm text-gray-500">{t.role}</span>
+                <strong className="font-display text-lg uppercase">{t.name}</strong>
+                <span className="font-mono text-xs text-primary">{t.role}</span>
               </div>
             </div>
 
-            <p className="font-mono text-sm leading-relaxed text-gray-300 flex-1">
+            <p className="font-mono text-xs leading-relaxed text-gray-600 flex-1">
               "{t.text}"
             </p>
 
-            <div className="absolute top-4 right-4 text-white/10 font-mono text-xs rotate-90 origin-top-right">
+            <div className="absolute top-4 right-4 text-gray-300 font-mono text-[10px] rotate-90 origin-top-right">
               TESTIMONIAL 0{i + 1}
             </div>
 
-            {/* Corner decoration */}
-            <div className="absolute bottom-4 left-4 text-2xl text-white/20">⌞</div>
-            <div className="absolute top-4 right-4 text-2xl text-white/20">⌝</div>
+            {/* Corner decoration - Tech markers */}
+            <div className="absolute bottom-4 left-4 w-2 h-2 bg-black/10 group-hover:bg-primary transition-colors"></div>
 
-            <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-primary/50 to-transparent mt-8 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <div className="w-full h-[1px] bg-black/5 mt-8 opacity-100 group-hover:bg-primary transition-colors" />
           </AnimatedSection1>
         ))}
 
-        <div className="hidden xl:flex border-r border-neon bg-white/5 items-center justify-center p-8 group cursor-pointer hover:bg-white/10 transition-colors">
-          <div className="relative w-full h-full border border-dashed border-neon rounded-2xl flex items-center justify-center">
-            <span className="font-mono text-gray-400 group-hover:text-primary transition-colors">NEXT ➟</span>
+        <div className="hidden xl:flex border-r border-grid bg-white items-center justify-center p-8 group cursor-pointer hover:bg-gray-50 transition-colors">
+          <div className="relative w-full h-full border border-dashed border-grid flex items-center justify-center">
+            <span className="font-display text-lg font-bold text-gray-400 group-hover:text-primary transition-colors uppercase">View More</span>
           </div>
         </div>
       </div>
     </section>
   );
 }
-

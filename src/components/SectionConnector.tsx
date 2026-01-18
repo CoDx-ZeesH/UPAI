@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 
 export default function SectionConnector() {
     return (
-        <div className="w-full h-24 relative overflow-hidden bg-black border-x border-white/10 mx-auto max-w-[1600px]">
+        <div className="w-full h-24 relative overflow-hidden bg-white border-x border-grid mx-auto max-w-[1600px]">
             <div className="absolute inset-0 flex items-center justify-center">
                 <svg
                     width="100%"
@@ -17,7 +17,7 @@ export default function SectionConnector() {
                     <motion.path
                         d="M50,0 C50,50 20,50 20,100"
                         fill="transparent"
-                        stroke="rgb(203, 203, 203)"
+                        stroke="rgba(0,0,0,0.1)"
                         strokeWidth="0.5"
                         strokeOpacity="0.5"
                         initial={{ pathLength: 0 }}
@@ -28,7 +28,7 @@ export default function SectionConnector() {
                     <motion.path
                         d="M50,0 C50,50 80,50 80,100"
                         fill="transparent"
-                        stroke="rgb(203, 203, 203)"
+                        stroke="rgba(0,0,0,0.1)"
                         strokeWidth="0.5"
                         strokeOpacity="0.5"
                         initial={{ pathLength: 0 }}
@@ -41,7 +41,7 @@ export default function SectionConnector() {
                         cx="50"
                         cy="0"
                         r="1"
-                        fill="var(--color-primary)"
+                        fill="var(--primary)"
                         initial={{ scale: 0 }}
                         whileInView={{ scale: 1 }}
                         transition={{ delay: 0, duration: 0.2 }}
@@ -50,7 +50,7 @@ export default function SectionConnector() {
             </div>
 
             {/* Decorative Grid Background for this connector */}
-            <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-10 pointer-events-none" />
+            <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-5 pointer-events-none" />
         </div>
     );
 }
