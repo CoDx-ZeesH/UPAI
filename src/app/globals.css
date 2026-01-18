@@ -4,7 +4,7 @@
   /* Light Grid Theme - Inspired by ChainGPT Labs */
   --background: #ffffff;
   --foreground: #000000;
-  --primary: #FF5500;
+  --primary: #ff8400;
   /* Vibrant Orange */
   --secondary: #000000;
   /* Black for secondary elements */
@@ -13,19 +13,10 @@
   --surface: #F5F5F5;
   --grid-color: rgba(0, 0, 0, 0.15);
   /* More visible black grid lines */
-}
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-  --color-accent: var(--accent);
-  --color-surface: var(--surface);
-
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-space-mono);
-  --font-display: var(--font-michroma);
+  --font-inter: 'Inter', sans-serif;
+  --font-space-mono: 'Space Mono', monospace;
+  --font-michroma: 'Michroma', sans-serif;
 
   --animate-fade-in-up: fadeInUp 0.5s ease-out forwards;
 }
@@ -49,13 +40,17 @@ body {
   overflow-x: hidden;
 
   /* The "Blueprint" Grid Background - Light Version */
-  /* Main Grid */
   background-image:
     linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
   background-size: 80px 80px;
-  /* Larger grid blocks like the reference */
   background-attachment: fixed;
+}
+
+/* Global Typography Overrides */
+h1,
+h2 {
+  color: var(--primary);
 }
 
 /* Utilities for Orange Theme */

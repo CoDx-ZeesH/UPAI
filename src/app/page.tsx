@@ -20,8 +20,8 @@ export default function Home() {
       <Testimonials />
       <Team />
       <SectionConnector />
-      <FAQ />
       <News />
+      <FAQ />
       <Newsletter />
       <Footer />
     </div>

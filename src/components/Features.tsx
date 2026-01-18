@@ -2,99 +2,89 @@
 
 import { motion } from 'framer-motion';
 import Button from './ui/Button';
-import AnimatedSection1 from './ui/AnimatedSection1';
 
 export default function Features() {
   return (
-    <section className="relative bg-white border-b border-grid overflow-hidden">
-      {/* Large Text Header */}
-      <AnimatedSection1 className="px-8 py-20 border-b border-grid relative bg-surface">
-        <h2 className="font-display text-[6vw] leading-none text-black uppercase tracking-tighter">
-          Hackathon <span className="text-primary">Tracks</span>
-        </h2>
-        <div className="absolute top-8 right-8 w-16 h-16 border border-grid rounded-full flex items-center justify-center animate-spin-slow">
-          <div className="w-2 h-2 bg-primary rounded-full" />
+    <section className="relative bg-white border-b border-grid overflow-hidden text-black">
+      {/* Header */}
+      <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] border-b border-grid min-h-[250px]">
+        <div className="border-r border-grid p-10 flex flex-col justify-center relative">
+          <h2 className="font-display font-black text-[6vw] lg:text-[80px] leading-[0.85] tracking-tighter uppercase text-primary">
+            HACKATHON <br /> TRACKS
+          </h2>
         </div>
-      </AnimatedSection1>
+        <div className="bg-surface flex items-center justify-center p-10 border-r border-grid">
+          <div className="w-32 h-32 border border-grid rounded-full flex items-center justify-center animate-spin-slow">
+            <div className="w-4 h-4 bg-black rounded-sm" />
+          </div>
+        </div>
+      </div>
 
       {/* Content Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 min-h-[600px]">
         {/* Column 1: Tracks List */}
-        <AnimatedSection1 delay={0.1} className="p-10 border-r border-grid flex flex-col justify-between group hover:bg-surface transition-colors duration-300">
-          <div>
-            <h3 className="font-mono text-xs font-bold text-primary mb-8 flex items-center gap-2 uppercase tracking-widest">
-              <span className="w-3 h-3 bg-black"></span> Focus Areas
+        <div className="p-0 border-r border-grid flex flex-col justify-between hover:bg-surface transition-colors duration-300">
+          <div className="p-10 border-b border-grid">
+            <h3 className="font-mono text-xs font-bold uppercase tracking-widest mb-2 flex items-center gap-2">
+              <span className="w-2 h-2 bg-primary"></span> Focus Areas
             </h3>
-            <ul className="flex flex-col gap-0 border-t border-grid">
-              {['Gamification', 'AI Tutors', 'Accessibility', 'Future of Work'].map((item, i) => (
-                <motion.li
-                  key={item}
-                  whileHover={{ x: 10, backgroundColor: 'rgba(0,0,0,0.02)' }}
-                  className="font-display text-2xl font-bold text-black py-4 border-b border-grid cursor-pointer flex items-center justify-between group/item"
-                >
-                  {item}
-                  <span className="text-primary opacity-0 group-hover/item:opacity-100 transition-opacity text-sm">↗</span>
-                </motion.li>
-              ))}
-            </ul>
           </div>
-          <Button variant="outline" className="mt-12 w-full border-black text-black hover:bg-black hover:text-white rounded-none">VIEW ALL DETAILS</Button>
-        </AnimatedSection1>
+          <div className="flex-1 flex flex-col">
+            {['Gamification', 'AI Tutors', 'Accessibility', 'Future of Work'].map((item, i) => (
+              <div key={item} className="p-8 border-b border-grid flex items-center justify-between group cursor-pointer hover:bg-white transition-colors">
+                <span className="font-display text-2xl font-bold uppercase">{item}</span>
+                <span className="opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+              </div>
+            ))}
+          </div>
+          <div className="p-10">
+            <Button variant="outline" className="w-full border-black text-black hover:bg-black hover:text-white rounded-none">VIEW DETAILS</Button>
+          </div>
+        </div>
 
-        {/* Column 2: Image Placeholder - "Tech Block" */}
-        <AnimatedSection1 delay={0.2} className="relative border-r border-grid p-8 flex items-center justify-center bg-gray-50 overflow-hidden group">
-          {/* Decorative Grid Lines within the block */}
+        {/* Column 2: Visual Block */}
+        <div className="relative border-r border-grid p-10 flex items-center justify-center bg-gray-50 overflow-hidden group">
           <div className="absolute inset-0 grid grid-cols-2 grid-rows-2">
-            <div className="border-r border-b border-grid/50"></div>
-            <div className="border-b border-grid/50"></div>
-            <div className="border-r border-grid/50"></div>
-            <div></div>
+            <div className="border-r border-b border-grid/50" />
+            <div className="border-b border-grid/50" />
+            <div className="border-r border-grid/50" />
+            <div />
           </div>
-
-          <motion.div
-            whileHover={{ scale: 1.02 }}
-            className="relative z-10 w-3/4 aspect-[3/4] bg-white border border-grid shadow-2xl flex flex-col items-center justify-center p-2"
-          >
-            <div className="w-full h-full bg-gray-200 relative overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1000&auto=format&fit=crop"
-                alt="Lab Mode"
-                className="w-full h-full object-cover filter grayscale contrast-125"
-              />
-              <div className="absolute inset-0 bg-primary mix-blend-multiply opacity-20" />
+          <div className="relative z-10 bg-white border border-black p-2 shadow-xl transform group-hover:scale-105 transition-transform duration-500">
+            <div className="w-64 h-80 bg-gray-200 grayscale contrast-125">
+              {/* Placeholder Image */}
+              <div className="w-full h-full bg-[url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=600&auto=format&fit=crop')] bg-cover bg-center" />
             </div>
-            <div className="w-full p-4 border-t border-grid flex justify-between items-center bg-white">
-              <span className="font-mono text-[10px]">LAB_MODE_01</span>
-              <div className="w-2 h-2 bg-green-500 rounded-full" />
+            <div className="mt-2 flex justify-between font-mono text-[10px]">
+              <span>LAB_01</span>
+              <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
             </div>
-          </motion.div>
-        </AnimatedSection1>
+          </div>
+        </div>
 
-        {/* Column 3: Benefits - Grid Style */}
-        <AnimatedSection1 delay={0.3} className="flex flex-col">
-          <div className="flex-1 border-b border-grid p-10 flex flex-col justify-center hover:bg-surface transition-colors">
-            <h3 className="font-display text-4xl font-bold text-black mb-4">UNLOCK <br /> POTENTIAL</h3>
+        {/* Column 3: Stats / Benefits */}
+        <div className="flex flex-col">
+          <div className="flex-1 border-b border-grid p-10 flex flex-col justify-center bg-white hover:bg-surface transition-colors">
+            <h3 className="font-display text-4xl font-bold mb-4 text-primary">UNLOCK <br /> POTENTIAL</h3>
             <p className="font-mono text-xs text-gray-500 max-w-xs leading-relaxed">
               Access mentorship, cloud credits, and funding opportunities to scale your solution.
             </p>
           </div>
-
-          <div className="flex-1 grid grid-cols-2">
-            <div className="border-r border-grid p-6 flex flex-col items-center justify-center text-center hover:bg-surface transition-colors">
-              <span className="text-3xl mb-2 grayscale">🧠</span>
-              <span className="font-mono text-[10px] uppercase font-bold">Mentorship</span>
+          <div className="flex-1 grid grid-cols-2 border-b border-grid">
+            <div className="border-r border-grid flex flex-col items-center justify-center p-6 hover:bg-surface transition-colors">
+              <span className="text-3xl mb-2">🧠</span>
+              <span className="font-mono text-[10px] uppercase">Mentorship</span>
             </div>
-            <div className="p-6 flex flex-col items-center justify-center text-center hover:bg-surface transition-colors">
-              <span className="text-3xl mb-2 grayscale">🏆</span>
-              <span className="font-mono text-[10px] uppercase font-bold">Grants</span>
+            <div className="flex flex-col items-center justify-center p-6 hover:bg-surface transition-colors">
+              <span className="text-3xl mb-2">🏆</span>
+              <span className="font-mono text-[10px] uppercase">Grants</span>
             </div>
           </div>
-
-          <div className="p-6 border-t border-grid bg-black text-white flex justify-between items-center cursor-pointer hover:bg-primary transition-colors">
-            <span className="font-display font-bold">REGISTER NOW</span>
-            <span>→</span>
+          <div className="p-8 flex items-center justify-between cursor-pointer bg-primary text-white hover:bg-black transition-colors group">
+            <span className="font-display font-bold uppercase">Register Now</span>
+            <span className="transform group-hover:translate-x-1 transition-transform">→</span>
           </div>
-        </AnimatedSection1>
+        </div>
       </div>
     </section>
   );

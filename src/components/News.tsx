@@ -1,87 +1,102 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import Button from './ui/Button';
-import AnimatedSection1 from './ui/AnimatedSection1';
 
 const NEWS_ITEMS = [
   {
-    date: 'OCT 12, 2026',
-    title: 'Announcing UPAI 2.0: The Future of Agentic AI',
-    category: 'Product'
+    source: 'CoinMarketCap',
+    title: "UPAI's Hackathon Successfully Sends AI-Powered Solutions Into Orbit.",
+    icon: '🚀'
   },
   {
-    date: 'SEP 28, 2026',
-    title: 'Join us at the World EdTech Summit in London',
-    category: 'Events'
+    source: 'Bitcoin.com News',
+    title: "UPAI Leads Web3-AI at Expo 2026: Collaborating With Industry Giants.",
+    icon: '🌐'
   },
   {
-    date: 'SEP 15, 2026',
-    title: 'How AI Tutors are reshaping personalized learning',
-    category: 'Blog'
+    source: 'CryptoSlate',
+    title: "Offering strategic guidance, marketing support, and financial backing for AI projects.",
+    icon: '📊'
+  },
+  {
+    source: 'Watcher.Guru',
+    title: "TapAI, a new tap-to-earn game, is the latest creation aiming to redefine web3 gaming.",
+    icon: '🎮'
   }
 ];
 
 export default function News() {
   return (
-    <section className="bg-white border-b border-grid text-black overflow-hidden">
-      <AnimatedSection1 className="grid grid-cols-1 lg:grid-cols-[1fr_400px]">
+    <section className="bg-white border-b border-grid overflow-hidden">
 
-        {/* Left Side: News List */}
-        <div className="border-r border-grid">
-          <div className="p-10 border-b border-grid bg-surface">
-            <h2 className="font-display text-4xl uppercase tracking-tighter">Latest Updates</h2>
+      {/* Header Row */}
+      <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr_1fr] border-b border-grid min-h-[220px]">
+        {/* Main Title Cell */}
+        <div className="border-r border-grid p-8 lg:p-10 flex flex-col justify-center relative">
+          <h2 className="font-display font-black text-[7vw] lg:text-[72px] leading-[0.85] tracking-tighter uppercase text-primary">
+            LATEST <br /> UPDATES
+          </h2>
+          <div className="absolute top-0 right-0 p-3 border-l border-b border-grid bg-white">
+            <div className="w-6 h-6 flex items-center justify-center">
+              <div className="w-full h-[1px] bg-black rotate-45 transform origin-center" />
+              <div className="w-full h-[1px] bg-black -rotate-45 transform origin-center absolute" />
+            </div>
           </div>
+        </div>
 
-          <div className="flex flex-col">
-            {NEWS_ITEMS.map((item, i) => (
-              <div key={i} className="group border-b border-grid p-10 hover:bg-gray-50 transition-colors cursor-pointer flex flex-col gap-4">
-                <div className="w-full h-48 bg-gray-100 rounded-none border border-grid mb-4 overflow-hidden relative">
-                  <img
-                    src={`https://images.unsplash.com/photo-${['1504384308090-c54be98527f6', '1552664730-d307ca884978', '1488190213531-1613535 cc56c'][i]}?auto=format&fit=crop&w=400&q=80`}
-                    alt={item.title}
-                    className="w-full h-full object-cover filter grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
-                  />
-                  <div className="absolute inset-0 bg-primary/20 mix-blend-multiply opacity-0 group-hover:opacity-100 transition-opacity" />
-                </div>
-                <div className="flex items-center justify-between text-[10px] font-mono text-gray-400 uppercase tracking-widest">
-                  <span>{item.date}</span>
-                  <span className="text-primary border border-primary/20 px-2 py-1 rounded-sm bg-primary/5">{item.category}</span>
-                </div>
-                <h3 className="text-2xl font-display font-bold group-hover:text-primary transition-colors pr-8 leading-tight">
-                  {item.title}
-                </h3>
-                <div className="w-8 h-8 rounded-full border border-black/10 flex items-center justify-center mt-2 opacity-0 group-hover:opacity-100 transition-all -translate-x-4 group-hover:translate-x-0">
-                  <span className="text-primary">→</span>
-                </div>
+        {/* Middle Graphic Cell */}
+        <div className="border-r border-grid p-8 flex items-center justify-center relative bg-gray-50/50">
+          <div className="w-28 h-28 bg-white rounded-full shadow-lg flex items-center justify-center border border-grid">
+            <div className="w-16 h-16 bg-gray-100 rounded-full animate-pulse" />
+          </div>
+          {/* Corner Markers */}
+          <div className="absolute top-4 left-4 w-2 h-2 border-t border-l border-black/30" />
+          <div className="absolute bottom-4 right-4 w-2 h-2 border-b border-r border-black/30" />
+        </div>
+
+        {/* Right Nav Cell */}
+        <div className="flex flex-col">
+          <div className="flex-1 border-b border-grid flex items-center justify-center">
+            {/* Empty or decorative */}
+          </div>
+          <div className="h-20 flex">
+            <button className="flex-1 border-r border-grid flex items-center justify-center hover:bg-black hover:text-white transition-colors">
+              <span className="text-xl">‹</span>
+            </button>
+            <button className="flex-1 flex items-center justify-center hover:bg-black hover:text-white transition-colors">
+              <span className="text-xl">›</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Content Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 min-h-[450px]">
+        {NEWS_ITEMS.map((item, index) => (
+          <div key={index} className="border-r border-grid p-8 lg:p-10 flex flex-col justify-between hover:bg-surface transition-colors group relative cursor-pointer">
+
+            {/* Top Row */}
+            <div className="flex justify-between items-start">
+              <div className="flex items-center gap-3">
+                <span className="text-2xl grayscale group-hover:grayscale-0 transition-all">{item.icon}</span>
+                <span className="font-display font-bold text-lg group-hover:text-primary transition-colors">{item.source}</span>
               </div>
-            ))}
-          </div>
-        </div>
+              <span className="transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300 text-black group-hover:text-primary">↗</span>
+            </div>
 
-        {/* Right Side: Image/CTA */}
-        <div className="bg-gray-50 p-10 flex flex-col justify-between relative overflow-hidden group border-l border-grid">
-          <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 opacity-30 pointer-events-none">
-            <div className="border-r border-b border-grid"></div>
-            <div className="border-b border-grid"></div>
-            <div className="border-r border-grid"></div>
-            <div></div>
-          </div>
+            {/* Bottom Content */}
+            <div className="mt-12">
+              <p className="font-mono text-xs leading-relaxed text-gray-500 font-medium group-hover:text-black transition-colors">
+                {item.title}
+              </p>
+            </div>
 
-          <div className="relative z-10">
-            <span className="font-mono text-[10px] uppercase font-bold text-white bg-black px-2 py-1 mb-6 inline-block tracking-widest">FEATURED READ</span>
-            <h3 className="font-display text-4xl font-bold mb-4 leading-none">The <br /> Hacker's <br /> Guide to <br /> <span className="text-primary">AI Agents</span></h3>
-            <p className="font-mono text-xs text-gray-500 mb-8 leading-relaxed max-w-xs">
-              Learn how to build autonomous agents that can reason, code, and deploy applications.
-            </p>
+            {/* Corner Markers (Frame Effect) */}
+            <div className="absolute top-8 left-8 w-3 h-3 border-t border-l border-black/20 group-hover:border-primary transition-colors" />
+            <div className="absolute bottom-8 right-8 w-3 h-3 border-b border-r border-black/20 group-hover:border-primary transition-colors" />
           </div>
-
-          <div className="relative z-10 mt-auto">
-            <Button className="w-full bg-black text-white hover:bg-primary border-none">Read Article</Button>
-          </div>
-        </div>
-
-      </AnimatedSection1>
+        ))}
+      </div>
     </section>
   );
 }

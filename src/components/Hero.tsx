@@ -35,16 +35,16 @@ export default function Hero() {
               <span className="font-mono text-[10px] font-bold tracking-widest text-primary uppercase">Hackathon 2026</span>
             </div>
             {/* Reduced text size slightly to prevent awkward sticking wrapper */}
-            <h1 className="font-display text-5xl font-black text-black leading-[0.9] mb-6 uppercase tracking-tighter break-words">
-              Backing <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-400">Tomorrow</span>
+            <h1 className="font-display text-5xl font-black text-primary leading-[0.9] mb-6 uppercase tracking-tighter break-words">
+              HACK THE <br /> <span className="text-primary">EAST</span>
             </h1>
-            <p className="font-mono text-xs text-black leading-relaxed mb-8 max-w-xs font-bold">
+            <p className="font-mono text-xs text-black leading-relaxed mb-8 max-w-xs">
               Join the largest AI hackathon in Uttar Pradesh. Build, deploy, and scale your solutions with mentorship from industry leaders.
             </p>
           </div>
 
           <div className="flex flex-col gap-4">
-            <Button className="w-full bg-black text-white hover:bg-primary border-none rounded-none py-4 font-bold uppercase tracking-widest shadow-lg">
+            <Button className="w-full bg-black text-primary hover:bg-primary hover:text-black border-none rounded-none py-4 font-bold uppercase tracking-widest shadow-lg transition-all duration-300">
               Register Now
             </Button>
             <div className="flex gap-2">
@@ -75,13 +75,13 @@ export default function Hero() {
         {/* Right Panel - Stats */}
         <div className="border-l border-grid bg-surface p-8 flex flex-col justify-between relative">
           <div>
-            <h3 className="font-mono text-[10px] font-bold uppercase tracking-widest text-black mb-8 border-b border-grid pb-2">Prize Pool</h3>
+            <h3 className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary mb-8 border-b border-grid pb-2">Prize Pool</h3>
             <div className="font-display text-6xl text-black font-bold mb-2 tracking-tighter">
               $2000
             </div>
             <p className="font-mono text-[10px] text-gray-600 mb-12 font-bold uppercase">Total cash prizes + incubation opportunities.</p>
 
-            <h3 className="font-mono text-[10px] font-bold uppercase tracking-widest text-black mb-6 border-b border-grid pb-2">Participants</h3>
+            <h3 className="font-mono text-[10px] font-bold uppercase tracking-widest text-primary mb-6 border-b border-grid pb-2">Participants</h3>
             <div className="flex items-end gap-2 mb-2">
               <span className="font-display text-4xl font-bold">1,240</span>
               <span className="font-mono text-[10px] text-primary mb-1 font-bold">/ 2000</span>
@@ -93,7 +93,7 @@ export default function Hero() {
 
           <div className="bg-white border border-grid p-6 relative overflow-hidden group cursor-pointer hover:border-black transition-colors shadow-sm hover:shadow-md">
             <div className="absolute top-2 right-2 w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-            <h4 className="font-display text-xl uppercase font-bold text-black mb-1">Registrations Open</h4>
+            <h4 className="font-display text-xl uppercase font-bold text-primary mb-1">Registrations Open</h4>
             <p className="font-mono text-[10px] text-gray-400 font-bold">CLOSING IN 14 DAYS</p>
             <div className="absolute bottom-0 left-0 w-full h-[2px] bg-black scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
           </div>

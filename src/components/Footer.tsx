@@ -51,7 +51,7 @@ export default function Footer() {
         {/* Copyright Text - Spans 2 cols on desktop */}
         <div className="lg:col-span-2 border-r border-grid p-8 lg:p-10 flex items-end">
           <p className="font-mono text-[10px] text-gray-400 uppercase tracking-widest">
-            © 2026 &nbsp; ALL RIGHTS RESERVED BY UPAI.ORG.
+            © 2026 &nbsp; ALL RIGHTS RESERVED BY UPAI.SPACE
           </p>
         </div>
         {/* Empty Cells to match grid */}
