@@ -57,7 +57,7 @@ export default function CurtainOpening() {
                                     animate={{ y: 0, opacity: 1 }}
                                     transition={{ delay: 0.5 }}
                                 >
-                                    PRESENTS WITH
+                                    PRESENTS
                                 </motion.span>
                             </div>
 

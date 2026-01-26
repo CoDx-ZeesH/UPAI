@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 export default function Footer() {
   return (
     <footer className="bg-white border-t border-grid text-black">
@@ -10,6 +12,7 @@ export default function Footer() {
         <div className="border-r lg:border-r border-b lg:border-b-0 border-grid p-8 lg:p-10 flex flex-col justify-start">
           <h3 className="font-mono text-[10px] uppercase text-gray-500 mb-6 tracking-widest font-bold">Ecosystem</h3>
           <div className="flex flex-col gap-3 font-mono text-sm font-bold text-black uppercase tracking-tight">
+            <Link href="/products" className="hover:text-primary transition-colors">Products</Link>
             <a href="#" className="hover:text-primary transition-colors">UPAI AI</a>
             <a href="#" className="hover:text-primary transition-colors">UPAI Pad</a>
           </div>
@@ -19,9 +22,13 @@ export default function Footer() {
         <div className="border-r lg:border-r border-b lg:border-b-0 border-grid p-8 lg:p-10 flex flex-col justify-start">
           <h3 className="font-mono text-[10px] uppercase text-gray-500 mb-6 tracking-widest font-bold">Quick Links</h3>
           <div className="flex flex-col gap-3 font-mono text-sm font-bold text-gray-600 uppercase tracking-tight">
-            <a href="#" className="hover:text-primary transition-colors">Home</a>
-            <a href="#" className="hover:text-primary transition-colors">Apply Now</a>
-            <a href="#" className="hover:text-primary transition-colors">Help Center</a>
+            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+            <Link href="/about" className="hover:text-primary transition-colors">About</Link>
+            <Link href="/team" className="hover:text-primary transition-colors">Team</Link>
+            <Link href="/chapter" className="hover:text-primary transition-colors">Chapters</Link>
+            <Link href="/events" className="hover:text-primary transition-colors">Events</Link>
+            <Link href="/contributors" className="hover:text-primary transition-colors">Contributors</Link>
+            <Link href="/contact" className="hover:text-primary transition-colors">Contact</Link>
           </div>
         </div>
 
@@ -29,9 +36,9 @@ export default function Footer() {
         <div className="border-r border-b lg:border-b-0 border-grid p-8 lg:p-10 flex flex-col justify-start">
           <h3 className="font-mono text-[10px] uppercase text-gray-500 mb-6 tracking-widest font-bold">Legal</h3>
           <div className="flex flex-col gap-3 font-mono text-sm font-bold text-gray-600 uppercase tracking-tight">
-            <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-primary transition-colors">Cookie Policy</a>
-            <a href="#" className="hover:text-primary transition-colors">Terms of Service</a>
+            <Link href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link>
+            <Link href="/cookies" className="hover:text-primary transition-colors">Cookie Policy</Link>
+            <Link href="/terms" className="hover:text-primary transition-colors">Terms of Service</Link>
           </div>
         </div>
 
