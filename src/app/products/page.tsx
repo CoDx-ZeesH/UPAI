@@ -22,28 +22,40 @@ const PRODUCTS = [
 // Featured products with more details
 const FEATURED_PRODUCTS = [
     {
-        name: 'UPAI Learn',
-        tagline: 'Master AI with structured learning paths',
-        description: 'UPAI Learn provides comprehensive AI/ML courses designed for students and professionals. From Python basics to advanced deep learning, our curriculum is crafted by industry experts and academics.',
-        features: ['50+ courses', 'Video lectures', 'Hands-on projects', 'Certificates'],
-        icon: '📚',
-        image: '1516321318423-f06f85e504b3',
+        name: 'Ticket Management System',
+        tagline: 'Seamless event ticketing & attendee management',
+        description: 'A comprehensive ticketing platform designed for tech events, hackathons, and community meetups. Handle registrations, check-ins, and attendee analytics all in one place.',
+        features: ['QR check-ins', 'Real-time analytics', 'Custom branding', 'Payment integration'],
+        icon: '🎫',
+        image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&h=300&fit=crop',
+        comingSoon: true,
     },
     {
-        name: 'UPAI Labs',
-        tagline: 'Build, customize and scale fast with no-code tools',
-        description: 'UPAI Labs makes it easy to innovate fast with AI. Build and customize your models, experiments, and projects with our low-code and no-code tools — all on our secure, collaborative platform.',
-        features: ['GPU access', 'Pre-built templates', 'Collaboration tools', 'Version control'],
-        icon: '🧪',
-        image: '1551434678-e076c223a692',
+        name: 'Credify',
+        tagline: 'Verify credentials & achievements instantly',
+        description: 'Blockchain-powered credential verification system for certificates, badges, and achievements. Issue tamper-proof credentials that employers and institutions can verify instantly.',
+        features: ['Blockchain verified', 'One-click sharing', 'Employer portal', 'Badge system'],
+        icon: '✅',
+        image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=400&h=300&fit=crop',
+        comingSoon: true,
     },
     {
-        name: 'UPAI Careers',
-        tagline: 'Connect with top AI companies',
-        description: 'Our careers platform connects talented AI enthusiasts with leading companies. Find internships, full-time roles, and freelance opportunities matched to your skills.',
-        features: ['Job matching', 'Resume builder', 'Interview prep', 'Company insights'],
-        icon: '💼',
-        image: '1521737711867-e3b97375f902',
+        name: 'DevCircle',
+        tagline: 'Connect, collaborate & grow with developers',
+        description: 'A vibrant community platform for developers to share projects, find collaborators, and get feedback. Join circles based on your interests and skill level.',
+        features: ['Project showcase', 'Code reviews', 'Mentorship matching', 'Discussion forums'],
+        icon: '👨‍💻',
+        image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&h=300&fit=crop',
+        comingSoon: true,
+    },
+    {
+        name: 'JudgeBoard',
+        tagline: 'Streamlined hackathon judging platform',
+        description: 'Purpose-built judging system for hackathons and competitions. Assign judges, manage scoring criteria, and generate winner reports with ease.',
+        features: ['Custom rubrics', 'Live scoring', 'Judge assignment', 'Winner analytics'],
+        icon: '⚖️',
+        image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop',
+        comingSoon: true,
     },
 ];
 
@@ -51,23 +63,35 @@ const FEATURED_PRODUCTS = [
 const FAQS = [
     {
         question: 'What is UPAI?',
-        answer: 'UPAI is a community-driven platform focused on democratizing AI education across Uttar Pradesh. We provide learning resources, hands-on labs, career opportunities, and community support for aspiring AI professionals.',
+        answer: 'UPAI is an outcome-driven AI and technology ecosystem focused on practical learning, hackathons, and self-built digital products for students and early-career builders.',
     },
     {
-        question: 'What is UPAI Learn?',
-        answer: 'UPAI Learn is our flagship learning platform offering 50+ courses in AI, machine learning, data science, and related fields. Courses include video lectures, hands-on projects, quizzes, and certificates upon completion.',
+        question: 'Is UPAI an edtech or a community?',
+        answer: 'UPAI is a hybrid ecosystem combining edtech, hackathons, community programs, and product-based innovation.',
     },
     {
-        question: 'How do I access UPAI Labs?',
-        answer: 'UPAI Labs is available to all registered members. Simply create an account, complete your profile, and you\'ll get access to our cloud-based lab environment with GPU resources for your experiments.',
+        question: 'Who can join UPAI programs?',
+        answer: 'Students, developers, and tech enthusiasts from engineering, AI, and related fields—especially from Tier-2 and Tier-3 cities.',
     },
     {
-        question: 'Is UPAI free to use?',
-        answer: 'UPAI offers both free and premium tiers. Basic access including community forums, select courses, and events is completely free. Premium features like advanced labs, 1-on-1 mentorship, and certification programs are available through our membership plans.',
+        question: 'What makes UPAI hackathons different?',
+        answer: 'We focus on original ideas, real-world execution, and deployable solutions—not copy-paste projects.',
     },
     {
-        question: 'How can companies partner with UPAI?',
-        answer: 'Companies can partner with UPAI through sponsorship, recruitment partnerships, or educational collaborations. Visit our Contributors page or contact us directly to learn more about partnership opportunities.',
+        question: 'Does UPAI provide certificates?',
+        answer: 'Yes, we issue secure, credential-based digital certificates through our self-built system.',
+    },
+    {
+        question: 'Does UPAI build its own products?',
+        answer: 'Yes. All UPAI platforms (ticketing, certificates, check-in) are Made in India and self-developed.',
+    },
+    {
+        question: 'Is user data safe with UPAI?',
+        answer: 'Absolutely. We follow a strict data ownership and zero third-party sharing policy.',
+    },
+    {
+        question: 'How can organizations collaborate with UPAI?',
+        answer: 'Colleges, companies, and communities can collaborate on events, hackathons, and product usage.',
     },
 ];
 
@@ -124,6 +148,9 @@ export default function ProductsPage() {
                         <p className="font-mono text-sm lg:text-base text-gray-500 max-w-2xl mx-auto leading-relaxed">
                             Every solution in your AI learning journey works together on one platform, so it&apos;s easier for students, educators, and professionals to work together, too. Click the icons below to learn more.
                         </p>
+                        {/* <p className="font-mono text-sm lg:text-base text-gray-400 max-w-2xl mx-auto leading-relaxed mt-4">
+                            <span className="text-primary font-semibold">Ticket management system, Credify, DevCircle, JudgeBoard</span> and more products coming soon!
+                        </p> */}
                     </motion.div>
                 </div>
             </section>
@@ -176,7 +203,7 @@ export default function ProductsPage() {
                                         <span className="ml-2 font-mono text-xs text-gray-400">{product.name}</span>
                                     </div>
                                     <img
-                                        src={`https://images.unsplash.com/photo-${product.image}?auto=format&fit=crop&w=400&q=80`}
+                                        src={product.image}
                                         alt={product.name}
                                         className="w-full h-48 object-cover rounded"
                                     />
@@ -197,6 +224,11 @@ export default function ProductsPage() {
                                 transition={{ duration: 0.5 }}
                                 viewport={{ once: true }}
                             >
+                                {'comingSoon' in product && product.comingSoon && (
+                                    <span className="inline-block bg-primary/10 text-primary px-3 py-1 font-mono text-xs uppercase tracking-wider mb-3 rounded-full border border-primary/20">
+                                        🚀 Coming Soon
+                                    </span>
+                                )}
                                 <h2 className="font-display font-black text-3xl lg:text-4xl tracking-tighter mb-4">
                                     {product.tagline}
                                 </h2>
@@ -214,7 +246,7 @@ export default function ProductsPage() {
                                 </div>
 
                                 <button className="bg-primary text-white px-6 py-3 font-display font-bold uppercase tracking-wide hover:bg-black transition-colors inline-flex items-center gap-2">
-                                    View Capabilities <span>→</span>
+                                    Book Demo <span>→</span>
                                 </button>
                             </motion.div>
                         </div>

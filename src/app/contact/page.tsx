@@ -261,27 +261,9 @@ export default function ContactPage() {
                                 <h3 className="font-display font-bold text-xl mb-4">Email us at:</h3>
                                 <div className="space-y-3">
                                     <div>
-                                        <span className="font-mono text-sm text-gray-500">General:</span>{' '}
-                                        <a href="mailto:hello@upai.space" className="font-mono text-sm text-primary hover:underline">
-                                            hello@upai.space
-                                        </a>
-                                    </div>
-                                    <div>
-                                        <span className="font-mono text-sm text-gray-500">Partnerships:</span>{' '}
-                                        <a href="mailto:partners@upai.space" className="font-mono text-sm text-primary hover:underline">
-                                            partners@upai.space
-                                        </a>
-                                    </div>
-                                    <div>
-                                        <span className="font-mono text-sm text-gray-500">Media:</span>{' '}
-                                        <a href="mailto:press@upai.space" className="font-mono text-sm text-primary hover:underline">
-                                            press@upai.space
-                                        </a>
-                                    </div>
-                                    <div>
-                                        <span className="font-mono text-sm text-gray-500">Careers:</span>{' '}
-                                        <a href="mailto:careers@upai.space" className="font-mono text-sm text-primary hover:underline">
-                                            careers@upai.space
+                                        <span className="font-mono text-sm text-gray-500">For all queries:</span>{' '}
+                                        <a href="mailto:connect@upai.space" className="font-mono text-sm text-primary hover:underline">
+                                            connect@upai.space
                                         </a>
                                     </div>
                                 </div>
@@ -324,8 +306,8 @@ export default function ContactPage() {
                         <div className="bg-surface border border-grid p-8">
                             <h3 className="font-display font-bold text-xl mb-4">UPAI Headquarters</h3>
                             <p className="font-mono text-sm text-gray-600 leading-relaxed mb-4">
-                                123 Tech Hub, Gomti Nagar<br />
-                                Lucknow, Uttar Pradesh 226010<br />
+                                somewhere in Lucknow<br />
+                                Uttar Pradesh<br />
                                 India
                             </p>
                             <div className="space-y-2">

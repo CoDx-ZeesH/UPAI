@@ -18,137 +18,139 @@ interface Event {
     image: string;
     month: string;
     year: number;
+    link?: string;
 }
 
 // Sample events data
 const EVENTS: Event[] = [
     // January 2026 - Upcoming
     {
-        id: '1',
-        title: 'AI Workshop: Introduction to LLMs',
-        date: '15 Jan 2026',
-        location: 'IIT Kanpur',
+        id: 'jan-meetup-2026',
+        title: 'January Meetup',
+        date: '10 Jan 2026',
+        location: 'CSJM University',
         city: 'Kanpur',
-        type: 'upcoming',
+        type: 'completed',
         category: 'city',
-        image: '1540575467063-178a50e2df87',
+        image: '1540575467063-178a50c2df87',
         month: 'January 2026',
         year: 2026,
+        link: 'https://kanpurai.space/event-hosted/january-meetup',
     },
     {
         id: '2',
-        title: 'UPAI Monthly Meetup - Lucknow',
-        date: '20 Jan 2026',
-        location: 'Tech Hub Lucknow',
-        city: 'Lucknow',
+        title: 'February Meetup',
+        date: '14 Feb 2026',
+        location: 'TBD',
+        city: 'Kanpur',
         type: 'upcoming',
         category: 'city',
         image: '1515187029135-18ee286d815b',
-        month: 'January 2026',
+        month: 'February 2026',
         year: 2026,
     },
-    {
-        id: '3',
-        title: 'Virtual: Getting Started with AI',
-        date: '25 Jan 2026',
-        location: 'Online',
-        city: 'Online',
-        type: 'upcoming',
-        category: 'online',
-        image: '1516321318423-f06f85e504b3',
-        month: 'January 2026',
-        year: 2026,
-    },
-    // December 2025 - Completed
-    {
-        id: '4',
-        title: 'UPAI Hackathon 2025',
-        date: '15 Dec 2025',
-        endDate: '17 Dec 2025',
-        location: 'IIIT Allahabad',
-        city: 'Prayagraj',
-        type: 'completed',
-        category: 'city',
-        image: '1504384308090-c894fdcc538d',
-        month: 'December 2025',
-        year: 2025,
-    },
-    {
-        id: '5',
-        title: 'AI in Healthcare Workshop',
-        date: '10 Dec 2025',
-        location: 'Medical College',
-        city: 'Varanasi',
-        type: 'completed',
-        category: 'city',
-        image: '1576091160550-2173dba999ef',
-        month: 'December 2025',
-        year: 2025,
-    },
-    {
-        id: '6',
-        title: 'Virtual Meetup #12',
-        date: '5 Dec 2025',
-        location: 'Online',
-        city: 'Online',
-        type: 'completed',
-        category: 'online',
-        image: '1551434678-e076c223a692',
-        month: 'December 2025',
-        year: 2025,
-    },
-    // November 2025 - Completed
-    {
-        id: '7',
-        title: 'ML Bootcamp - Noida',
-        date: '20 Nov 2025',
-        endDate: '22 Nov 2025',
-        location: 'Startup Incubator',
-        city: 'Noida',
-        type: 'completed',
-        category: 'city',
-        image: '1531482615713-2afd69097998',
-        month: 'November 2025',
-        year: 2025,
-    },
-    {
-        id: '8',
-        title: 'UPAI Monthly Meetup - Agra',
-        date: '15 Nov 2025',
-        location: 'Tech Park Agra',
-        city: 'Agra',
-        type: 'completed',
-        category: 'city',
-        image: '1523580494863-6f3031224c94',
-        month: 'November 2025',
-        year: 2025,
-    },
-    // October 2025 - Completed
-    {
-        id: '9',
-        title: 'Deep Learning Workshop',
-        date: '25 Oct 2025',
-        location: 'IIT BHU',
-        city: 'Varanasi',
-        type: 'completed',
-        category: 'city',
-        image: '1517245386807-bb43f82c33c4',
-        month: 'October 2025',
-        year: 2025,
-    },
-    {
-        id: '10',
-        title: 'UPAI Conference 2025',
-        date: '10 Oct 2025',
-        endDate: '12 Oct 2025',
-        location: 'Convention Center',
-        city: 'Lucknow',
-        type: 'completed',
-        category: 'city',
-        image: '1540575467063-178a50e2df87',
-        month: 'October 2025',
-        year: 2025,
-    },
+    // {
+    //     id: '3',
+    //     title: 'Virtual: Getting Started with AI',
+    //     date: '25 Jan 2026',
+    //     location: 'Online',
+    //     city: 'Online',
+    //     type: 'upcoming',
+    //     category: 'online',
+    //     image: '1516321318423-f06f85e504b3',
+    //     month: 'January 2026',
+    //     year: 2026,
+    // },
+    // // December 2025 - Completed
+    // {
+    //     id: '4',
+    //     title: 'UPAI Hackathon 2025',
+    //     date: '15 Dec 2025',
+    //     endDate: '17 Dec 2025',
+    //     location: 'IIIT Allahabad',
+    //     city: 'Prayagraj',
+    //     type: 'completed',
+    //     category: 'city',
+    //     image: '1504384308090-c894fdcc538d',
+    //     month: 'December 2025',
+    //     year: 2025,
+    // },
+    // {
+    //     id: '5',
+    //     title: 'AI in Healthcare Workshop',
+    //     date: '10 Dec 2025',
+    //     location: 'Medical College',
+    //     city: 'Varanasi',
+    //     type: 'completed',
+    //     category: 'city',
+    //     image: '1576091160550-2173dba999ef',
+    //     month: 'December 2025',
+    //     year: 2025,
+    // },
+    // {
+    //     id: '6',
+    //     title: 'Virtual Meetup #12',
+    //     date: '5 Dec 2025',
+    //     location: 'Online',
+    //     city: 'Online',
+    //     type: 'completed',
+    //     category: 'online',
+    //     image: '1551434678-e076c223a692',
+    //     month: 'December 2025',
+    //     year: 2025,
+    // },
+    // // November 2025 - Completed
+    // {
+    //     id: '7',
+    //     title: 'ML Bootcamp - Noida',
+    //     date: '20 Nov 2025',
+    //     endDate: '22 Nov 2025',
+    //     location: 'Startup Incubator',
+    //     city: 'Noida',
+    //     type: 'completed',
+    //     category: 'city',
+    //     image: '1531482615713-2afd69097998',
+    //     month: 'November 2025',
+    //     year: 2025,
+    // },
+    // {
+    //     id: '8',
+    //     title: 'UPAI Monthly Meetup - Agra',
+    //     date: '15 Nov 2025',
+    //     location: 'Tech Park Agra',
+    //     city: 'Agra',
+    //     type: 'completed',
+    //     category: 'city',
+    //     image: '1523580494863-6f3031224c94',
+    //     month: 'November 2025',
+    //     year: 2025,
+    // },
+    // // October 2025 - Completed
+    // {
+    //     id: '9',
+    //     title: 'Deep Learning Workshop',
+    //     date: '25 Oct 2025',
+    //     location: 'IIT BHU',
+    //     city: 'Varanasi',
+    //     type: 'completed',
+    //     category: 'city',
+    //     image: '1517245386807-bb43f82c33c4',
+    //     month: 'October 2025',
+    //     year: 2025,
+    // },
+    // {
+    //     id: '10',
+    //     title: 'UPAI Conference 2025',
+    //     date: '10 Oct 2025',
+    //     endDate: '12 Oct 2025',
+    //     location: 'Convention Center',
+    //     city: 'Lucknow',
+    //     type: 'completed',
+    //     category: 'city',
+    //     image: '1540575467063-178a50e2df87',
+    //     month: 'October 2025',
+    //     year: 2025,
+    // },
 ];
 
 const YEARS = [2026, 2025, 2024, 2023];
@@ -255,8 +257,8 @@ export default function EventsPage() {
                             <button
                                 onClick={() => setEventType('upcoming')}
                                 className={`px-4 py-2 font-mono text-sm uppercase tracking-wider font-bold transition-all ${eventType === 'upcoming'
-                                        ? 'bg-black text-white'
-                                        : 'bg-white text-gray-500 border border-grid hover:border-black'
+                                    ? 'bg-black text-white'
+                                    : 'bg-white text-gray-500 border border-grid hover:border-black'
                                     }`}
                             >
                                 Upcoming Events
@@ -264,8 +266,8 @@ export default function EventsPage() {
                             <button
                                 onClick={() => setEventType('completed')}
                                 className={`px-4 py-2 font-mono text-sm uppercase tracking-wider font-bold transition-all ${eventType === 'completed'
-                                        ? 'bg-black text-white'
-                                        : 'bg-white text-gray-500 border border-grid hover:border-black'
+                                    ? 'bg-black text-white'
+                                    : 'bg-white text-gray-500 border border-grid hover:border-black'
                                     }`}
                             >
                                 Completed Events
@@ -277,8 +279,8 @@ export default function EventsPage() {
                             <button
                                 onClick={() => setYearFilter('all')}
                                 className={`px-3 py-1 font-mono text-xs uppercase tracking-wider font-bold rounded-full transition-all ${yearFilter === 'all'
-                                        ? 'bg-primary text-white'
-                                        : 'bg-surface text-gray-600 hover:bg-gray-200'
+                                    ? 'bg-primary text-white'
+                                    : 'bg-surface text-gray-600 hover:bg-gray-200'
                                     }`}
                             >
                                 All Years
@@ -288,8 +290,8 @@ export default function EventsPage() {
                                     key={year}
                                     onClick={() => setYearFilter(year)}
                                     className={`px-3 py-1 font-mono text-xs uppercase tracking-wider font-bold rounded-full transition-all ${yearFilter === year
-                                            ? 'bg-primary text-white'
-                                            : 'bg-surface text-gray-600 hover:bg-gray-200'
+                                        ? 'bg-primary text-white'
+                                        : 'bg-surface text-gray-600 hover:bg-gray-200'
                                         }`}
                                 >
                                     {year}
@@ -323,16 +325,9 @@ export default function EventsPage() {
 
                                         {/* Events Grid */}
                                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                            {events.map((event, index) => (
-                                                <motion.div
-                                                    key={event.id}
-                                                    initial={{ opacity: 0, y: 20 }}
-                                                    animate={{ opacity: 1, y: 0 }}
-                                                    transition={{ duration: 0.3, delay: index * 0.1 }}
-                                                    className="group cursor-pointer"
-                                                >
-                                                    {/* Event Card */}
-                                                    <div className="border border-grid bg-white overflow-hidden hover:shadow-lg hover:border-primary/50 transition-all">
+                                            {events.map((event, index) => {
+                                                const CardContent = (
+                                                    <div className="h-full border border-grid bg-white overflow-hidden hover:shadow-lg hover:border-primary/50 transition-all">
                                                         {/* Image */}
                                                         <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
                                                             <img
@@ -343,8 +338,8 @@ export default function EventsPage() {
                                                             {/* City Badge */}
                                                             <div className="absolute bottom-3 right-3">
                                                                 <span className={`px-3 py-1 text-xs font-mono font-bold uppercase tracking-wider ${event.category === 'online'
-                                                                        ? 'bg-primary text-white'
-                                                                        : 'bg-black text-white'
+                                                                    ? 'bg-primary text-white'
+                                                                    : 'bg-black text-white'
                                                                     }`}>
                                                                     {event.city}
                                                                 </span>
@@ -363,8 +358,26 @@ export default function EventsPage() {
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </motion.div>
-                                            ))}
+                                                );
+
+                                                return (
+                                                    <motion.div
+                                                        key={event.id}
+                                                        initial={{ opacity: 0, y: 20 }}
+                                                        animate={{ opacity: 1, y: 0 }}
+                                                        transition={{ duration: 0.3, delay: index * 0.1 }}
+                                                        className="group cursor-pointer h-full"
+                                                    >
+                                                        {event.link ? (
+                                                            <Link href={event.link} target="_blank" className="block h-full">
+                                                                {CardContent}
+                                                            </Link>
+                                                        ) : (
+                                                            CardContent
+                                                        )}
+                                                    </motion.div>
+                                                );
+                                            })}
                                         </div>
                                     </div>
                                 ))}

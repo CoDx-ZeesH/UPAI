@@ -196,40 +196,45 @@ export default function ChapterPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {CHAPTERS.map((chapter, index) => (
-                        <motion.div
+                        <Link
                             key={chapter.name}
-                            className={`border-r border-b border-grid p-8 flex flex-col items-center text-center group cursor-pointer transition-all duration-300 ${chapter.status === 'coming-soon'
+                            href={chapter.name === 'Kanpur' ? 'https://kanpurai.space' : '/coming-soon'}
+                            className="block"
+                        >
+                            <motion.div
+                                className={`border-r border-b border-grid p-8 flex flex-col items-center text-center group cursor-pointer transition-all duration-300 ${chapter.status === 'coming-soon'
                                     ? 'bg-gray-50 opacity-70'
                                     : 'hover:bg-surface hover:shadow-lg'
-                                }`}
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.4, delay: index * 0.05 }}
-                            viewport={{ once: true }}
-                            whileHover={chapter.status === 'active' ? { y: -5 } : {}}
-                        >
-                            {/* City Icon */}
-                            <div className={`w-24 h-24 border-2 ${chapter.status === 'active' ? 'border-primary/30' : 'border-gray-200'} bg-white flex items-center justify-center mb-6 transition-all duration-300 ${chapter.status === 'active' ? 'group-hover:border-primary' : ''}`}>
-                                <span className="text-5xl">{chapter.emoji}</span>
-                            </div>
-
-                            {/* City Name */}
-                            <h3 className="font-display text-xl font-bold uppercase mb-2">{chapter.name}</h3>
-
-                            {/* Status Badge */}
-                            {chapter.status === 'coming-soon' ? (
-                                <span className="font-mono text-xs text-gray-400 uppercase tracking-wider">Coming Soon</span>
-                            ) : (
-                                <span className="font-mono text-xs text-primary uppercase tracking-wider">{chapter.members}+ members</span>
-                            )}
-
-                            {/* Hover Indicator */}
-                            {chapter.status === 'active' && (
-                                <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                                    <span className="font-mono text-xs text-gray-400 uppercase">View Chapter →</span>
+                                    }`}
+                                initial={{ opacity: 0, scale: 0.95 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
+                                transition={{ duration: 0.4, delay: index * 0.05 }}
+                                viewport={{ once: true }}
+                                whileHover={chapter.status === 'active' ? { y: -5 } : {}}
+                            >
+                                {/* City Icon */}
+                                <div className={`w-24 h-24 border-2 ${chapter.status === 'active' ? 'border-primary/30' : 'border-gray-200'} bg-white flex items-center justify-center mb-6 transition-all duration-300 ${chapter.status === 'active' ? 'group-hover:border-primary' : ''}`}>
+                                    <span className="text-5xl">{chapter.emoji}</span>
                                 </div>
-                            )}
-                        </motion.div>
+
+                                {/* City Name */}
+                                <h3 className="font-display text-xl font-bold uppercase mb-2">{chapter.name}</h3>
+
+                                {/* Status Badge */}
+                                {chapter.status === 'coming-soon' ? (
+                                    <span className="font-mono text-xs text-gray-400 uppercase tracking-wider">Coming Soon</span>
+                                ) : (
+                                    <span className="font-mono text-xs text-primary uppercase tracking-wider">{chapter.members}+ members</span>
+                                )}
+
+                                {/* Hover Indicator */}
+                                {chapter.status === 'active' && (
+                                    <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <span className="font-mono text-xs text-gray-400 uppercase">View Chapter →</span>
+                                    </div>
+                                )}
+                            </motion.div>
+                        </Link>
                     ))}
 
                     {/* Start a Chapter Card */}

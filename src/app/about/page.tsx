@@ -6,29 +6,30 @@ import Footer from '@/components/Footer';
 // Milestone data for the journey timeline
 const MILESTONES = [
     {
-        year: '2023',
-        events: [
-            'Founded UPAI as a grassroots AI community',
-            'Launched our first AI workshop in Lucknow',
-            'Built initial team of passionate volunteers',
-        ],
-    },
-    {
         year: '2024',
         events: [
-            'Hosted first major hackathon with 200+ participants',
-            'Partnered with 10+ colleges across UP',
-            'Launched open-source AI education initiatives',
+            'Started building a student-first tech community',
+            'Explored multiple communities to help students learn and find their path',
+            'Mission: learn, explore, and finally build something meaningful',
         ],
     },
     {
         year: '2025',
         events: [
-            'Expanding to 15+ cities in Uttar Pradesh',
-            'Building industry mentorship programs',
-            'Creating AI internship pipeline for students',
+            'Launched MetaEdSchool in collaboration with multiple communities',
+            'Goal: share the stage and provide expert mentorship to students',
+            'Faced challenges and shut down MetaEdSchool on May 5th',
         ],
     },
+    {
+        year: '2026',
+        events: [
+            'Rebuilt with stronger vision and community-driven mindset',
+            'Working towards making Uttar Pradesh AI-ready',
+            'Mission to build an Atmanirbhar AI ecosystem for students and innovators',
+        ],
+    },
+
 ];
 
 // Testimonials data
@@ -208,10 +209,10 @@ export default function AboutPage() {
                                 viewport={{ once: true }}
                             >
                                 {/* Content Box */}
-                                <div className={`flex-1 ${index % 2 === 0 ? 'lg:text-right' : 'lg:text-left'}`}>
+                                <div className="flex-1">
                                     <div className="border border-grid bg-white p-6 lg:p-8 hover:shadow-lg transition-shadow">
                                         <h3 className="font-display text-3xl font-bold mb-4">{milestone.year}</h3>
-                                        <ul className={`space-y-3 ${index % 2 === 0 ? 'lg:text-right' : 'lg:text-left'}`}>
+                                        <ul className="space-y-3">
                                             {milestone.events.map((event, i) => (
                                                 <li key={i} className="flex items-start gap-2 font-mono text-sm text-gray-600">
                                                     <span className="text-primary inline-block">○</span>
