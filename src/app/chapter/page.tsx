@@ -1,6 +1,7 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
 
@@ -42,6 +43,7 @@ const FEATURES = [
 ];
 
 export default function ChapterPage() {
+    const [isModalOpen, setIsModalOpen] = useState(false);
     return (
         <main className="min-h-screen pt-20">
             {/* Hero Section */}
@@ -240,6 +242,7 @@ export default function ChapterPage() {
                     {/* Start a Chapter Card */}
                     <motion.div
                         className="border-r border-b border-grid p-8 flex flex-col items-center justify-center text-center bg-primary/5 hover:bg-primary/10 cursor-pointer transition-colors group"
+                        onClick={() => setIsModalOpen(true)}
                         initial={{ opacity: 0, scale: 0.95 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.4, delay: CHAPTERS.length * 0.05 }}
@@ -265,12 +268,12 @@ export default function ChapterPage() {
                             We&apos;re always looking to expand. If you&apos;re passionate about AI and want to start a chapter in your city, we&apos;d love to hear from you.
                         </p>
                         <div className="flex flex-wrap gap-4">
-                            <button className="bg-primary text-white px-6 py-4 font-display font-bold uppercase tracking-wide hover:bg-white hover:text-black transition-colors">
+                            <button onClick={() => setIsModalOpen(true)} className="bg-primary text-white px-6 py-4 font-display font-bold uppercase tracking-wide hover:bg-white hover:text-black transition-colors">
                                 Start a Chapter
                             </button>
-                            <button className="border border-gray-600 text-white px-6 py-4 font-display font-bold uppercase tracking-wide hover:bg-white hover:text-black transition-colors">
+                            <Link href="/contact" className="border border-gray-600 text-white px-6 py-4 font-display font-bold uppercase tracking-wide hover:bg-white hover:text-black transition-colors">
                                 Contact Us
-                            </button>
+                            </Link>
                         </div>
                     </div>
 
@@ -292,6 +295,72 @@ export default function ChapterPage() {
             </section>
 
             <Footer />
+
+            {/* Start Chapter Modal */}
+            <AnimatePresence>
+                {isModalOpen && (
+                    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                            className="bg-white w-full max-w-lg border border-grid shadow-2xl relative overflow-hidden"
+                        >
+                            <button
+                                onClick={() => setIsModalOpen(false)}
+                                className="absolute top-4 left-4 text-black hover:text-gray-600 transition-colors text-2xl font-mono z-10"
+                            >
+                                ✕
+                            </button>
+
+                            <div className="p-8">
+                                <p className="font-mono text-sm text-gray-500 mb-6">
+                                    Fill out this form to apply for starting a UPAI chapter in your city.
+                                </p>
+                                <form className="flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); setIsModalOpen(false); alert('Request submitted successfully!'); }}>
+                                    <div className="grid grid-cols-2 gap-4">
+                                        <div className="flex flex-col gap-1">
+                                            <label className="font-mono text-[10px] uppercase font-bold text-gray-500">Name</label>
+                                            <input required placeholder="John Doe" className="border border-grid p-3 font-mono text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all" />
+                                        </div>
+                                        <div className="flex flex-col gap-1">
+                                            <label className="font-mono text-[10px] uppercase font-bold text-gray-500">City</label>
+                                            <input required placeholder="Your City" className="border border-grid p-3 font-mono text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all" />
+                                        </div>
+                                    </div>
+
+                                    <div className="flex flex-col gap-1">
+                                        <label className="font-mono text-[10px] uppercase font-bold text-gray-500">Email</label>
+                                        <input required type="email" placeholder="john@example.com" className="border border-grid p-3 font-mono text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all" />
+                                    </div>
+
+                                    <div className="flex flex-col gap-1">
+                                        <label className="font-mono text-[10px] uppercase font-bold text-gray-500">Vision</label>
+                                        <textarea required rows={4} placeholder="Why do you want to start a chapter?" className="border border-grid p-3 font-mono text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all resize-none"></textarea>
+                                    </div>
+
+                                    <div className="flex gap-3 mt-2">
+                                        <button
+                                            type="button"
+                                            onClick={() => setIsModalOpen(false)}
+                                            className="flex-1 border border-black bg-transparent text-black py-4 font-display font-bold uppercase hover:bg-gray-100 transition-colors"
+                                        >
+                                            Close
+                                        </button>
+                                        <button
+                                            type="submit"
+                                            className="flex-[2] bg-black text-white py-4 font-display font-bold uppercase hover:bg-primary transition-colors flex items-center justify-center gap-2 group"
+                                        >
+                                            Submit Application
+                                            <span className="group-hover:translate-x-1 transition-transform">→</span>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </motion.div>
+                    </div>
+                )}
+            </AnimatePresence>
         </main>
     );
 }

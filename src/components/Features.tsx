@@ -80,7 +80,7 @@ export default function Features() {
               <span className="font-mono text-[10px] uppercase">Grants</span>
             </div>
           </div>
-          <div className="p-8 flex items-center justify-between cursor-pointer bg-primary text-white hover:bg-black transition-colors group">
+          <div className="p-8 flex items-center justify-between cursor-pointer bg-primary text-black hover:bg-black hover:text-white transition-colors group">
             <span className="font-display font-bold uppercase">Register Now</span>
             <span className="transform group-hover:translate-x-1 transition-transform">→</span>
           </div>

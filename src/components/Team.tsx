@@ -26,7 +26,7 @@ export default function Team() {
           </div>
         </div>
         <div className="flex flex-col">
-          <div className="flex-1 border-b border-grid flex items-center justify-center bg-primary text-white hover:bg-black transition-colors cursor-pointer group">
+          <div className="flex-1 border-b border-grid flex items-center justify-center bg-primary text-black hover:bg-black hover:text-white transition-colors cursor-pointer group">
             <span className="font-display font-bold uppercase">Join Us</span>
             <span className="ml-2 transform group-hover:rotate-45 transition-transform">↗</span>
           </div>

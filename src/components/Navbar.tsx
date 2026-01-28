@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 const DURATION = 0.25;
 const STAGGER = 0.025;
@@ -184,19 +186,22 @@ const MobileFlipLink = ({ children, href, onClick }: { children: string; href?: 
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+
+  if (pathname === '/coming-soon') return null;
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-grid text-black h-20 lg:h-24">
       <div className="h-full mx-auto max-w-[1920px] bg-white flex lg:grid lg:grid-cols-[280px_1fr_240px]">
 
         {/* Cell 1: Logo */}
-        <div className="flex-1 lg:flex-none border-r border-grid px-6 lg:px-8 flex items-center justify-start h-full hover:bg-surface transition-colors cursor-pointer group relative z-50 bg-white lg:bg-transparent">
+        <Link href="/" className="flex-1 lg:flex-none border-r border-grid px-6 lg:px-8 flex items-center justify-start h-full hover:bg-surface transition-colors cursor-pointer group relative z-50 bg-white lg:bg-transparent">
           <div className="flex items-center gap-4">
             <div className="flex flex-col justify-center h-12 select-none">
               <span className="font-display font-black text-2xl lg:text-4xl tracking-tighter leading-none text-black">UPAI.SPACE</span>
             </div>
           </div>
-        </div>
+        </Link>
 
         {/* Mobile Hamburger Button */}
         <div className="lg:hidden px-6 flex items-center justify-center h-full border-l border-grid z-50 bg-white relative cursor-pointer" onClick={() => setIsOpen(!isOpen)}>

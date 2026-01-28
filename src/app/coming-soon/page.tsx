@@ -111,15 +111,19 @@ export default function ComingSoonPage() {
                             placeholder="Enter your email"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="w-full bg-white/5 border border-white/10 rounded-lg px-5 py-4 text-white placeholder:text-gray-600 focus:outline-none focus:border-primary/50 transition-colors font-mono text-sm"
+                            className="w-full bg-white/20 border border-white/60 rounded-lg px-5 py-4 text-white placeholder:text-gray-300 focus:outline-none focus:border-primary/80 transition-colors font-mono text-sm"
                             required
                         />
                         <button
                             type="submit"
-                            className="w-full md:w-auto bg-primary text-black font-display font-bold uppercase tracking-wide px-8 py-4 rounded-lg hover:bg-white transition-all hover:scale-105 active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
+                            className="group relative w-full md:w-auto overflow-hidden bg-gradient-to-br from-[#FF4500] to-[#FF6B00] text-white font-mono text-xs font-bold uppercase tracking-[0.2em] px-8 py-3.5 rounded-md shadow-[0_0_20px_rgba(255,69,0,0.3)] hover:shadow-[0_0_35px_rgba(255,69,0,0.6)] border border-white/10 hover:border-white/20 transition-all duration-300 hover:-translate-y-1 active:translate-y-0 disabled:opacity-50 disabled:hover:translate-y-0"
                             disabled={isSubmitted}
                         >
-                            {isSubmitted ? 'Notified! ✓' : 'Notify Me'}
+                            <span className="relative z-10 flex items-center gap-2">
+                                {isSubmitted ? 'Notified!' : 'Notify Me'}
+                                {!isSubmitted && <span className="transform group-hover:translate-x-1 transition-transform">→</span>}
+                            </span>
+                            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
                         </button>
                     </form>
                 </motion.div>
