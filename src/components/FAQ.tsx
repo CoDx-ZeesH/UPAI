@@ -4,11 +4,11 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const FAQ_ITEMS = [
-  { q: "When and where is UPAI?", a: "The hackathon takes place on October 15-17, 2026, at the Grand Tech Arena in San Francisco. Virtual participation is also available." },
-  { q: "How big can my team be?", a: "Teams can range from 2 to 5 members. You can find teammates at our team formation event on the first day." },
-  { q: "Who can participate?", a: "Students, educators, and developers from all backgrounds are welcome. No prior experience in EdTech is required." },
-  { q: "Do I keep the rights to my project?", a: "Yes! You own 100% of the IP you create during the hackathon. We just want to help you build it." },
-  { q: "Is there a registration fee?", a: "No, UPAI is completely free for all admitted participants, thanks to our generous sponsors." },
+  { q: "When and where is UPAI?", a: "The hackathon takes place on April, 2026, at the Grand Tech Arena somewher in Lucknow." },
+  { q: "How big can my team be?", a: "Teams can range from 2 to 3 members." },
+  { q: "Who can participate?", a: "Students from all backgrounds are welcome. No prior experience in EdTech is required." },
+  // { q: "Do I keep the rights to my project?", a: "Yes! You own 100% of the IP you create during the hackathon. We just want to help you build it." },
+  { q: "Is there a registration fee?", a: "Yes, there is a nominal registration fee of ₹100/team. This fee helps confirm participants’ interest and ensures that only serious attendees register for the hackathon." },
   { q: "What should I bring?", a: "Bring your laptop, charger, and valid ID. Review the hacker guide for a full packing list." }
 ];
 

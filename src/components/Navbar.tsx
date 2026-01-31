@@ -224,7 +224,7 @@ export default function Navbar() {
         {/* Cell 2: Navigation Links (Desktop) */}
         <div className="hidden lg:flex border-r border-grid items-center justify-center px-8 h-full bg-white">
           <div className="flex gap-12 text-center">
-            {['About', 'Chapter', 'Events', 'Contributors', 'Contact'].map((link) => (
+            {['About', 'Chapter', 'Events', 'Contact'].map((link) => (
               <FlipLink key={link} href={`/${link.toLowerCase()}`}>{link}</FlipLink>
             ))}
           </div>

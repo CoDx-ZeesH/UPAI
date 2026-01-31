@@ -3,10 +3,10 @@
 import { motion } from 'framer-motion';
 
 const TEAM_MEMBERS = [
-  { name: 'Dr. Emily Carter', role: 'Head Judge', image: '1507003211169-0a1dd7228f2d' },
-  { name: 'James Kim', role: 'Lead Organizer', image: '1500648767791-00dcc994a43e' },
-  { name: 'Sofia Davis', role: 'Sponsorships', image: '1494790108377-be9c29b29330' },
-  { name: 'Alex Patron', role: 'Tech Ops', image: '1519085360753-af0119f7cbe7' }
+  { name: 'Harsh Trivedi', role: 'Co founder', image: 'https://kanpurai.space/_next/image?url=https%3A%2F%2Fgithub.com%2Fharsh98trivedi.png&w=3840&q=75' },
+  { name: 'Piyush Sahu', role: 'Board Member', image: 'https://kanpurai.space/_next/image?url=https%3A%2F%2Fpbs.twimg.com%2Fprofile_images%2F1971528541675417600%2F1q3u1IkZ_400x400.jpg&w=3840&q=75' },
+  { name: 'Mohd. Zeeshan', role: 'Team Member', image: 'https://kanpurai.space/_next/image?url=https%3A%2F%2Fi.postimg.cc%2FyN6jBS4f%2Fzee.jpg&w=3840&q=75' },
+  { name: 'Pushpendra Gupta', role: 'Social Media Manager', image: 'https://media.licdn.com/dms/image/v2/D5603AQFJ2NnKsUVzmg/profile-displayphoto-shrink_800_800/B56ZoGs7kUHUAg-/0/1761049035011?e=1771459200&v=beta&t=_Lq4lXwBQiDre18f4vkMDPE1O_dyjoGONi5DPXCOaLM' }
 ];
 
 export default function Team() {
@@ -21,8 +21,8 @@ export default function Team() {
         </div>
         <div className="border-r border-grid p-8 hidden lg:flex items-center justify-center bg-surface">
           <div className="text-center">
-            <h3 className="font-display text-4xl font-bold mb-2">40+</h3>
-            <p className="font-mono text-xs uppercase text-gray-500">Contributors</p>
+            <h3 className="font-display text-4xl font-bold mb-2">2+</h3>
+            <p className="font-mono text-xs uppercase text-gray-500">Contributors now</p>
           </div>
         </div>
         <div className="flex flex-col">
@@ -46,15 +46,14 @@ export default function Team() {
             <div className="w-full aspect-square bg-gray-100 mb-6 relative overflow-hidden transition-colors border border-grid p-2">
               <div className="w-full h-full bg-gray-200 relative overflow-hidden">
                 <img
-                  src={`https://images.unsplash.com/photo-${member.image}?auto=format&fit=crop&w=400&q=80`}
+                  src={member.image}
                   alt={member.name}
                   className="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 transition-all duration-500"
                 />
               </div>
             </div>
 
-            <h4 className="font-display text-xl mb-1 uppercase tracking-tight">{member.name}</h4>
-            <span className="font-mono text-xs text-primary uppercase tracking-widest mb-6">{member.role}</span>
+            <h4 className="font-display text-xl mb-6 uppercase tracking-tight">{member.name}</h4>
 
             <div className="w-full border-t border-b border-grid py-3 mt-auto flex justify-center hover:bg-black hover:text-white cursor-pointer transition-colors">
               <span className="font-mono text-[10px] uppercase font-bold">View Profile</span>

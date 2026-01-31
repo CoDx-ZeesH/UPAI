@@ -5,6 +5,8 @@ import { motion } from 'framer-motion';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
 
+import { supabase } from '@/lib/supabase';
+
 // Interest options for the dropdown
 const INTEREST_OPTIONS = [
     'General Inquiry',
@@ -17,19 +19,6 @@ const INTEREST_OPTIONS = [
     'Other',
 ];
 
-// Chapter options
-const CHAPTER_OPTIONS = [
-    'Lucknow',
-    'Noida',
-    'Kanpur',
-    'Varanasi',
-    'Prayagraj',
-    'Agra',
-    'Ghaziabad',
-    'Meerut',
-    'Other',
-];
-
 export default function ContactPage() {
     const [formData, setFormData] = useState({
         firstName: '',
@@ -38,20 +27,69 @@ export default function ContactPage() {
         phone: '',
         organization: '',
         role: '',
-        chapter: '',
         interest: '',
         message: '',
     });
+
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        // Handle form submission
-        console.log('Form submitted:', formData);
-        alert('Thank you for reaching out! We\'ll get back to you soon.');
+
+        // Robust validation to prevent null/empty entries for required fields
+        const requiredFields = ['firstName', 'lastName', 'email', 'interest'];
+        const missingFields = requiredFields.filter(field => !formData[field as keyof typeof formData]?.trim());
+
+        if (missingFields.length > 0) {
+            alert(`Please fill in all required fields: ${missingFields.join(', ')}`);
+            return;
+        }
+
+        setIsSubmitting(true);
+        setSubmitStatus('idle');
+
+        try {
+            const { error } = await supabase
+                .from('contact_submissions')
+                .insert([
+                    {
+                        first_name: formData.firstName.trim(),
+                        last_name: formData.lastName.trim(),
+                        email: formData.email.trim(),
+                        phone: formData.phone.trim() || null,
+                        organization: formData.organization.trim() || null,
+                        role: formData.role.trim() || null,
+                        interest: formData.interest,
+                        message: formData.message.trim() || null,
+                    },
+                ]);
+
+            if (error) throw error;
+
+            setSubmitStatus('success');
+            setFormData({
+                firstName: '',
+                lastName: '',
+                email: '',
+                phone: '',
+                organization: '',
+                role: '',
+                interest: '',
+                message: '',
+            });
+            alert('Thank you for reaching out! We\'ll get back to you soon.');
+        } catch (error) {
+            console.error('Error submitting form:', error);
+            setSubmitStatus('error');
+            alert('Something went wrong. Please try again later.');
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     return (
@@ -162,21 +200,8 @@ export default function ContactPage() {
                                     </div>
                                 </div>
 
-                                {/* Chapter & Interest Row */}
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div>
-                                        <select
-                                            name="chapter"
-                                            value={formData.chapter}
-                                            onChange={handleChange}
-                                            className="w-full px-4 py-3 border border-grid bg-white font-mono text-sm focus:outline-none focus:border-primary transition-colors text-gray-500"
-                                        >
-                                            <option value="">Nearest Chapter</option>
-                                            {CHAPTER_OPTIONS.map((chapter) => (
-                                                <option key={chapter} value={chapter}>{chapter}</option>
-                                            ))}
-                                        </select>
-                                    </div>
+                                {/* Interest Row */}
+                                <div className="grid grid-cols-1 gap-4">
                                     <div>
                                         <select
                                             name="interest"
@@ -214,9 +239,10 @@ export default function ContactPage() {
                                 {/* Submit Button */}
                                 <button
                                     type="submit"
-                                    className="w-full bg-primary text-white py-4 font-display font-bold uppercase tracking-wide hover:bg-black transition-colors"
+                                    disabled={isSubmitting}
+                                    className="w-full bg-primary text-white py-4 font-display font-bold uppercase tracking-wide hover:bg-black transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                                 >
-                                    Contact Me
+                                    {isSubmitting ? 'Submitting...' : 'Contact Me'}
                                 </button>
                             </form>
                         </div>
@@ -227,7 +253,7 @@ export default function ContactPage() {
                             <div>
                                 <h3 className="font-display font-bold text-xl mb-4">WhatsApp us!</h3>
                                 <a
-                                    href="https://wa.me/919876543210"
+                                    href="https://wa.me/8081249309"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center gap-2 bg-green-500 text-white px-6 py-3 font-display font-bold uppercase tracking-wide hover:bg-green-600 transition-colors"
@@ -242,7 +268,7 @@ export default function ContactPage() {
                             {/* Call Section */}
                             <div>
                                 <h3 className="font-display font-bold text-xl mb-4">Give us a call.</h3>
-                                <p className="font-display font-black text-3xl text-black mb-4">+91 98765 43210</p>
+                                <p className="font-display font-black text-3xl text-black mb-4">+91 8081249309</p>
                                 <div className="space-y-2">
                                     <a href="#" className="block font-mono text-sm text-primary hover:underline">
                                         Get community support →
@@ -274,14 +300,15 @@ export default function ContactPage() {
                                 <h3 className="font-display font-bold text-xl mb-4">Follow us</h3>
                                 <div className="flex gap-4">
                                     {[
-                                        { icon: '𝕏', label: 'Twitter' },
-                                        { icon: '💼', label: 'LinkedIn' },
-                                        { icon: '📷', label: 'Instagram' },
-                                        { icon: '📺', label: 'YouTube' },
+                                        { icon: '💬', label: 'Discord', href: 'https://discord.gg/tGANfGfq' },
+                                        { icon: '📷', label: 'Instagram', href: 'https://www.instagram.com/upai.space/' },
+                                        { icon: '💼', label: 'LinkedIn', href: 'https://www.linkedin.com/company/upaispace/' },
                                     ].map((social) => (
                                         <a
                                             key={social.label}
-                                            href="#"
+                                            href={social.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
                                             className="w-12 h-12 bg-white border border-grid flex items-center justify-center text-xl hover:border-primary hover:bg-surface transition-colors"
                                             title={social.label}
                                         >

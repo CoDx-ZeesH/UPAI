@@ -4,24 +4,24 @@ import { motion } from 'framer-motion';
 
 const NEWS_ITEMS = [
   {
-    source: 'CoinMarketCap',
-    title: "UPAI's Hackathon Successfully Sends AI-Powered Solutions Into Orbit.",
+    source: 'Feb 15, 2026',
+    title: "Kanpur AI Space Meetup: Hands-on with LLMs and RAG.",
+    icon: '📍'
+  },
+  {
+    source: 'Mar 01, 2026',
+    title: "Webinar: The Future of Generative AI in Education.",
+    icon: '💻'
+  },
+  {
+    source: 'Mar 20, 2026',
+    title: "Workshop: Building Sustainable AI Startups in UP.",
     icon: '🚀'
   },
   {
-    source: 'Bitcoin.com News',
-    title: "UPAI Leads Web3-AI at Expo 2026: Collaborating With Industry Giants.",
-    icon: '🌐'
-  },
-  {
-    source: 'CryptoSlate',
-    title: "Offering strategic guidance, marketing support, and financial backing for AI projects.",
-    icon: '📊'
-  },
-  {
-    source: 'Watcher.Guru',
-    title: "TapAI, a new tap-to-earn game, is the latest creation aiming to redefine web3 gaming.",
-    icon: '🎮'
+    source: 'Apr 10, 2026',
+    title: "Summer AI Bootcamp Registrations Opening Soon.",
+    icon: '📅'
   }
 ];
 
@@ -34,7 +34,7 @@ export default function News() {
         {/* Main Title Cell */}
         <div className="border-r border-grid p-8 lg:p-10 flex flex-col justify-center relative">
           <h2 className="font-display font-black text-[7vw] lg:text-[72px] leading-[0.85] tracking-tighter uppercase text-primary">
-            LATEST <br /> UPDATES
+            UPCOMING <br /> EVENTS
           </h2>
           <div className="absolute top-0 right-0 p-3 border-l border-b border-grid bg-white">
             <div className="w-6 h-6 flex items-center justify-center">

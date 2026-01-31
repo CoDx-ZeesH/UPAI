@@ -14,11 +14,15 @@ interface TeamMember {
 
 // Board of Directors / Core Team
 const CORE_TEAM: TeamMember[] = [
-    { name: 'Arjun Sharma', handle: '@arjun_ai', role: 'Founder & Director', image: '1507003211169-0a1dd7228f2d' },
-    { name: 'Priya Gupta', handle: '@priya_ml', role: 'Co-Founder', image: '1494790108377-be9c29b29330' },
-    { name: 'Vikram Singh', handle: '@vikram_dev', role: 'Technical Lead', image: '1500648767791-00dcc994a43e' },
+    { name: 'Harsh Trivedi', handle: '@harsh98trivedi', role: 'Co-Founder', image: '1507003211169-0a1dd7228f2d' },
+    { name: 'Samarth Mishra', handle: '@iamsamarthmishra', role: 'Board Member', image: '1500648767791-00dcc994a43e' },
+    { name: 'Piyush Sahu', handle: '@piyush-sahu-jtp', role: 'Board Member', image: '1500648767791-00dcc994a43e' },
+    { name: 'Mohd. Zeeshan', handle: 'mdzeeshandev', role: 'DevRel', image: '1500648767791-00dcc994a43e' },
+    { name: 'Pushpendra Gupta', handle: '@pushpendraguptavubg', role: 'Social Media Manager', image: '1494790108377-be9c29b29330' },
+
 ];
 
+/*
 // Governing Board / Advisory
 const ADVISORY_BOARD: TeamMember[] = [
     { name: 'Dr. Anita Verma', handle: '@anita_prof', role: 'Academic Advisor', image: '1438761681033-6461ffad8d80' },
@@ -26,17 +30,22 @@ const ADVISORY_BOARD: TeamMember[] = [
     { name: 'Sneha Patel', handle: '@sneha_ai', role: 'Community Advisor', image: '1534528741775-53994a69daeb' },
     { name: 'Amit Kumar', handle: '@amit_ml', role: 'Research Advisor', image: '1506794778202-cad84cf45f1d' },
 ];
+*/
 
 // Full-time Staff
 const STAFF: TeamMember[] = [
-    { name: 'Ravi Tiwari', handle: '@ravi_ops', role: 'Operations Manager', image: '1519085360753-af0119f7cbe7' },
-    { name: 'Neha Agarwal', handle: '@neha_design', role: 'Design Lead', image: '1489424731084-a5d8b219a5bb' },
-    { name: 'Karan Mehta', handle: '@karan_dev', role: 'Full Stack Developer', image: '1507591064344-4c6ce005b128' },
-    { name: 'Anjali Singh', handle: '@anjali_content', role: 'Content Manager', image: '1487412720507-e7ab37603c6f' },
-    { name: 'Deepak Yadav', handle: '@deepak_data', role: 'Data Analyst', image: '1463453091185-61582044d556' },
-    { name: 'Pooja Sharma', handle: '@pooja_events', role: 'Events Coordinator', image: '1544005313-94ddf0286df2' },
+    { name: 'Chirag Vishnoi', handle: '@ravi_ops', role: 'Developer', image: '1519085360753-af0119f7cbe7' },
+    { name: 'Abhishek Singh', handle: '@neha_design', role: 'Volunteer', image: '1489424731084-a5d8b219a5bb' },
+    { name: 'Janvi sahu', handle: '@karan_dev', role: 'Volunteer', image: '1507591064344-4c6ce005b128' },
+    { name: 'Jatin Gupta', handle: '@anjali_content', role: 'Volunteer', image: '1487412720507-e7ab37603c6f' },
+    { name: 'Vishesh Gupta', handle: '@deepak_data', role: 'Volunteer', image: '1463453091185-61582044d556' },
+    { name: 'Yuvraj Singh', handle: '@pooja_events', role: 'Volunteer', image: '1544005313-94ddf0286df2' },
+    { name: 'Aryan Nigam', handle: '@pooja_events', role: 'Volunteer', image: '1544005313-94ddf0286df2' },
+    { name: 'Suyash Singh', handle: '@pooja_events', role: 'Volunteer', image: '1544005313-94ddf0286df2' },
+    { name: 'Muskan Gautam', handle: '@pooja_events', role: 'Volunteer', image: '1544005313-94ddf0286df2' },
 ];
 
+/*
 // Founders with bios
 const FOUNDERS: (TeamMember & { bio: string })[] = [
     {
@@ -67,6 +76,7 @@ const PAST_CONTRIBUTORS: TeamMember[] = [
     { name: 'Manoj Kumar', handle: '@manoj_past', role: 'Former Tech Lead', image: '1472099645785-5658abf4ff4e' },
     { name: 'Divya Sharma', handle: '@divya_past', role: 'Former Community Manager', image: '1534528741775-53994a69daeb' },
 ];
+*/
 
 // Team Card Component
 function TeamCard({ member, variant = 'default' }: { member: TeamMember; variant?: 'default' | 'large' }) {
@@ -246,7 +256,7 @@ export default function TeamPage() {
                 </div>
             </section>
 
-            {/* Advisory Board */}
+            {/* Advisory Board
             <section className="bg-white border-b border-grid py-12 lg:py-16">
                 <div className="max-w-7xl mx-auto px-8 lg:px-16">
                     <SectionHeader title="Advisory Board" />
@@ -257,6 +267,7 @@ export default function TeamPage() {
                     </div>
                 </div>
             </section>
+            */}
 
             {/* Full-time Staff */}
             <section className="bg-white border-b border-grid py-12 lg:py-16">
@@ -270,7 +281,7 @@ export default function TeamPage() {
                 </div>
             </section>
 
-            {/* Founders Section - Special Layout */}
+            {/* Founders Section - Special Layout
             <section className="bg-surface border-b border-grid py-16 lg:py-20">
                 <div className="max-w-5xl mx-auto px-8 lg:px-16">
                     <h2 className="font-display font-black text-3xl lg:text-4xl tracking-tighter mb-12 text-center">
@@ -283,8 +294,9 @@ export default function TeamPage() {
                     </div>
                 </div>
             </section>
+            */}
 
-            {/* Fellows and Interns */}
+            {/* Fellows and Interns
             <section className="bg-white border-b border-grid py-12 lg:py-16">
                 <div className="max-w-7xl mx-auto px-8 lg:px-16">
                     <SectionHeader title="Fellows and Interns" />
@@ -295,8 +307,9 @@ export default function TeamPage() {
                     </div>
                 </div>
             </section>
+            */}
 
-            {/* Past Contributors */}
+            {/* Past Contributors
             <section className="bg-white border-b border-grid py-12 lg:py-16">
                 <div className="max-w-7xl mx-auto px-8 lg:px-16">
                     <SectionHeader title="Past Employees and Volunteers" />
@@ -307,6 +320,7 @@ export default function TeamPage() {
                     </div>
                 </div>
             </section>
+            */}
 
             {/* Join the Team CTA */}
             <section className="bg-black text-white">
@@ -331,7 +345,7 @@ export default function TeamPage() {
                     <div className="p-10 lg:p-16 flex items-center justify-center relative">
                         <div className="text-center">
                             <span className="text-7xl mb-4 block">🚀</span>
-                            <p className="font-mono text-sm text-gray-500">Join 40+ contributors</p>
+                            <p className="font-mono text-sm text-gray-500">Join 15+ contributors</p>
                         </div>
                     </div>
                 </div>

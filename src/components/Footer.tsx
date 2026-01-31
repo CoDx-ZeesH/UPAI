@@ -13,8 +13,10 @@ export default function Footer() {
           <h3 className="font-mono text-[10px] uppercase text-gray-500 mb-6 tracking-widest font-bold">Ecosystem</h3>
           <div className="flex flex-col gap-3 font-mono text-sm font-bold text-black uppercase tracking-tight">
             <Link href="/products" className="hover:text-primary transition-colors">Products</Link>
-            <a href="#" className="hover:text-primary transition-colors">UPAI AI</a>
-            <a href="#" className="hover:text-primary transition-colors">UPAI Pad</a>
+            {/* <Link href="/contributors" className="hover:text-primary transition-colors">Contributors</Link> */}
+            <Link href="/contact" className="hover:text-primary transition-colors">Contact</Link>
+            {/* <a href="#" className="hover:text-primary transition-colors">UPAI AI</a>
+            <a href="#" className="hover:text-primary transition-colors">UPAI Pad</a> */}
           </div>
         </div>
 
@@ -27,8 +29,6 @@ export default function Footer() {
             <Link href="/team" className="hover:text-primary transition-colors">Team</Link>
             <Link href="/chapter" className="hover:text-primary transition-colors">Chapters</Link>
             <Link href="/events" className="hover:text-primary transition-colors">Events</Link>
-            <Link href="/contributors" className="hover:text-primary transition-colors">Contributors</Link>
-            <Link href="/contact" className="hover:text-primary transition-colors">Contact</Link>
           </div>
         </div>
 
@@ -44,11 +44,11 @@ export default function Footer() {
 
         {/* Column 4 - Socials */}
         <div className="p-8 lg:p-10 flex flex-col text-right justify-start lg:items-end">
+          <h3 className="font-mono text-[10px] uppercase text-gray-500 mb-6 tracking-widest font-bold">Socials</h3>
           <div className="flex flex-col gap-3 font-mono text-sm font-bold text-black uppercase tracking-tight">
-            <a href="#" className="hover:text-primary transition-colors flex items-center justify-end gap-1">TELEGRAM <span className="text-[10px]">↗</span></a>
-            <a href="#" className="hover:text-primary transition-colors flex items-center justify-end gap-1">X/TWITTER <span className="text-[10px]">↗</span></a>
-            <a href="#" className="hover:text-primary transition-colors flex items-center justify-end gap-1">LINKEDIN <span className="text-[10px]">↗</span></a>
-            <a href="#" className="hover:text-primary transition-colors flex items-center justify-end gap-1">MEDIUM <span className="text-[10px]">↗</span></a>
+            <a href="https://wa.me/8081249309" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors flex items-center justify-end gap-1">Whatsapp <span className="text-[10px]">↗</span></a>
+            <a href="https://www.instagram.com/upai.space/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors flex items-center justify-end gap-1">INSTAGRAM <span className="text-[10px]">↗</span></a>
+            <a href="https://www.linkedin.com/company/upaispace/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors flex items-center justify-end gap-1">LINKEDIN <span className="text-[10px]">↗</span></a>
           </div>
         </div>
       </div>

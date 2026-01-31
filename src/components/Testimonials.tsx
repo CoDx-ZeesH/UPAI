@@ -4,22 +4,22 @@ import { motion } from 'framer-motion';
 
 const TESTIMONIALS = [
   {
-    name: 'Sarah Jenkins',
-    role: 'Winner 2024',
-    text: "UPAI was a transformative experience. In just 48 hours, I went from a rough idea about AI tutoring to a working prototype that investors were interested in.",
-    image: '1438761681033-6461ffad8d80'
-  },
-  {
-    name: 'David Chen',
-    role: 'Finalist',
-    text: "The energy at this hackathon is unmatched. Collaborating with students from around the world to solve real educational problems gave me a new perspective.",
+    name: 'Aditya Yadav',
+    role: 'Attendee',
+    text: "As a student who was new to AI, KanpurAI.space really helped me feel confident. The sessions were simple, interactive, and easy to follow. I liked how seniors and mentors explained concepts with real examples instead of just theory. It felt like a safe place to learn and ask doubts.",
     image: '1500648767791-00dcc994a43e'
   },
   {
-    name: 'Elena Rodriguez',
-    role: 'Developer',
-    text: "I joined as a solo hacker and found an amazing team. We built an accessibility tool for dyslexic students that is now being piloted in three local schools.",
+    name: 'Bhavna Singh',
+    role: 'Attendee',
+    text: "My experience with KanpurAI.space was very practical and useful. I learned things that actually matter in real projects, not just textbook knowledge. The workshops motivated me to explore AI tools and start working on small projects on my own.",
     image: '1494790108377-be9c29b29330'
+  },
+  {
+    name: 'Shriaanshi Sharma',
+    role: 'Attendee',
+    text: "The Kanpur AI Space meetup was very informative and well-structured. AI concepts were explained in a simple and easy-to-understand manner, and the interactive quiz made the session more engaging. Overall, it was a great learning experience. The use of real-world examples helped in understanding the concepts better. For future meetups, including hands-on practice sessions would make the learning even more impactful.",
+    image: '1438761681033-6461ffad8d80'
   }
 ];
 
@@ -57,7 +57,6 @@ export default function Testimonials() {
               </div>
               <div className="flex flex-col">
                 <strong className="font-display text-lg uppercase">{t.name}</strong>
-                <span className="font-mono text-xs text-primary">{t.role}</span>
               </div>
             </div>
 

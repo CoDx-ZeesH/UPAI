@@ -30,7 +30,7 @@ export default function Features() {
             </h3>
           </div>
           <div className="flex-1 flex flex-col">
-            {['Gamification', 'AI Tutors', 'Accessibility', 'Future of Work'].map((item, i) => (
+            {['Problem relevance & clarity', 'Innovation & originality', 'Feasibility of solution', 'Potential real-world impact'].map((item, i) => (
               <div key={item} className="p-8 border-b border-grid flex items-center justify-between group cursor-pointer hover:bg-white transition-colors">
                 <span className="font-display text-2xl font-bold uppercase">{item}</span>
                 <span className="opacity-0 group-hover:opacity-100 transition-opacity">→</span>

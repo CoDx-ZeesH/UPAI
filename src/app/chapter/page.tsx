@@ -1,19 +1,22 @@
 'use client';
 
+'use client';
+
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
+import { supabase } from '@/lib/supabase';
 
 // Chapter/City data
 const CHAPTERS = [
-    { name: 'Lucknow', emoji: '🏛️', members: 150, status: 'active' },
-    { name: 'Kanpur', emoji: '🏭', members: 85, status: 'active' },
-    { name: 'Varanasi', emoji: '🕉️', members: 120, status: 'active' },
-    { name: 'Noida', emoji: '🏢', members: 200, status: 'active' },
-    { name: 'Prayagraj', emoji: '🌊', members: 65, status: 'active' },
-    { name: 'Agra', emoji: '🕌', members: 45, status: 'active' },
-    { name: 'Ghaziabad', emoji: '🌆', members: 90, status: 'active' },
+    { name: 'Lucknow', emoji: '🏛️', members: 150, status: 'coming-soon' },
+    { name: 'Kanpur', emoji: '🏭', members: 385, status: 'active' },
+    { name: 'Varanasi', emoji: '🕉️', members: 120, status: 'coming-soon' },
+    { name: 'Noida', emoji: '🏢', members: 200, status: 'coming-soon' },
+    { name: 'Prayagraj', emoji: '🌊', members: 65, status: 'coming-soon' },
+    { name: 'Agra', emoji: '🕌', members: 45, status: 'coming-soon' },
+    { name: 'Ghaziabad', emoji: '🌆', members: 90, status: 'coming-soon' },
     { name: 'Meerut', emoji: '🎓', members: 55, status: 'coming-soon' },
     { name: 'Bareilly', emoji: '🌳', members: 30, status: 'coming-soon' },
 ];
@@ -44,6 +47,54 @@ const FEATURES = [
 
 export default function ChapterPage() {
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [formData, setFormData] = useState({
+        name: '',
+        city: '',
+        email: '',
+        vision: '',
+    });
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+
+        // Robust validation to prevent null/empty entries
+        if (!formData.name.trim() || !formData.city.trim() || !formData.email.trim() || !formData.vision.trim()) {
+            alert('Please fill in all required fields.');
+            return;
+        }
+
+        setIsSubmitting(true);
+
+        try {
+            const { error } = await supabase
+                .from('chapter_applications')
+                .insert([
+                    {
+                        full_name: formData.name.trim(),
+                        city: formData.city.trim(),
+                        email: formData.email.trim(),
+                        vision: formData.vision.trim(),
+                    },
+                ]);
+
+            if (error) throw error;
+
+            alert('Application submitted successfully!');
+            setFormData({ name: '', city: '', email: '', vision: '' });
+            setIsModalOpen(false);
+        } catch (error) {
+            console.error('Error submitting application:', error);
+            alert('Something went wrong. Please try again later.');
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
+
     return (
         <main className="min-h-screen pt-20">
             {/* Hero Section */}
@@ -317,26 +368,56 @@ export default function ChapterPage() {
                                 <p className="font-mono text-sm text-gray-500 mb-6">
                                     Fill out this form to apply for starting a UPAI chapter in your city.
                                 </p>
-                                <form className="flex flex-col gap-4" onSubmit={(e) => { e.preventDefault(); setIsModalOpen(false); alert('Request submitted successfully!'); }}>
+                                <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
                                     <div className="grid grid-cols-2 gap-4">
                                         <div className="flex flex-col gap-1">
                                             <label className="font-mono text-[10px] uppercase font-bold text-gray-500">Name</label>
-                                            <input required placeholder="John Doe" className="border border-grid p-3 font-mono text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all" />
+                                            <input
+                                                required
+                                                name="name"
+                                                value={formData.name}
+                                                onChange={handleChange}
+                                                placeholder="John Doe"
+                                                className="border border-grid p-3 font-mono text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all"
+                                            />
                                         </div>
                                         <div className="flex flex-col gap-1">
                                             <label className="font-mono text-[10px] uppercase font-bold text-gray-500">City</label>
-                                            <input required placeholder="Your City" className="border border-grid p-3 font-mono text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all" />
+                                            <input
+                                                required
+                                                name="city"
+                                                value={formData.city}
+                                                onChange={handleChange}
+                                                placeholder="Your City"
+                                                className="border border-grid p-3 font-mono text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all"
+                                            />
                                         </div>
                                     </div>
 
                                     <div className="flex flex-col gap-1">
                                         <label className="font-mono text-[10px] uppercase font-bold text-gray-500">Email</label>
-                                        <input required type="email" placeholder="john@example.com" className="border border-grid p-3 font-mono text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all" />
+                                        <input
+                                            required
+                                            type="email"
+                                            name="email"
+                                            value={formData.email}
+                                            onChange={handleChange}
+                                            placeholder="john@example.com"
+                                            className="border border-grid p-3 font-mono text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all"
+                                        />
                                     </div>
 
                                     <div className="flex flex-col gap-1">
                                         <label className="font-mono text-[10px] uppercase font-bold text-gray-500">Vision</label>
-                                        <textarea required rows={4} placeholder="Why do you want to start a chapter?" className="border border-grid p-3 font-mono text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all resize-none"></textarea>
+                                        <textarea
+                                            required
+                                            name="vision"
+                                            value={formData.vision}
+                                            onChange={handleChange}
+                                            rows={4}
+                                            placeholder="Why do you want to start a chapter?"
+                                            className="border border-grid p-3 font-mono text-sm focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all resize-none"
+                                        ></textarea>
                                     </div>
 
                                     <div className="flex gap-3 mt-2">
@@ -349,10 +430,11 @@ export default function ChapterPage() {
                                         </button>
                                         <button
                                             type="submit"
-                                            className="flex-[2] bg-black text-white py-4 font-display font-bold uppercase hover:bg-primary transition-colors flex items-center justify-center gap-2 group"
+                                            disabled={isSubmitting}
+                                            className="flex-[2] bg-black text-white py-4 font-display font-bold uppercase hover:bg-primary transition-colors flex items-center justify-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
                                         >
-                                            Submit Application
-                                            <span className="group-hover:translate-x-1 transition-transform">→</span>
+                                            {isSubmitting ? 'Submitting...' : 'Submit Application'}
+                                            {!isSubmitting && <span className="group-hover:translate-x-1 transition-transform">→</span>}
                                         </button>
                                     </div>
                                 </form>
