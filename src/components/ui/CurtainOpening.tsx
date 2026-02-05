@@ -3,16 +3,17 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState } from 'react';
 
-export default function CurtainOpening() {
+export default function CurtainOpening({ onComplete }: { onComplete?: () => void }) {
     const [isVisible, setIsVisible] = useState(true);
 
     useEffect(() => {
         // Start removing the curtain after 2.5 seconds (allowing text to be read)
         const timer = setTimeout(() => {
             setIsVisible(false);
+            if (onComplete) onComplete();
         }, 2500);
         return () => clearTimeout(timer);
-    }, []);
+    }, [onComplete]);
 
     return (
         <AnimatePresence>

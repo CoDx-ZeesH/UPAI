@@ -224,7 +224,7 @@ export default function Navbar() {
         {/* Cell 2: Navigation Links (Desktop) */}
         <div className="hidden lg:flex border-r border-grid items-center justify-center px-8 h-full bg-white">
           <div className="flex gap-12 text-center">
-            {['About', 'Chapter', 'Events', 'Contact'].map((link) => (
+            {['About', /* 'Chapter', */ 'Events', 'Contact'].map((link) => (
               <FlipLink key={link} href={`/${link.toLowerCase()}`}>{link}</FlipLink>
             ))}
           </div>
@@ -253,7 +253,7 @@ export default function Navbar() {
               className="fixed inset-0 top-20 bg-white z-40 lg:hidden flex flex-col p-8 gap-8 border-t border-grid"
             >
               <div className="flex flex-col gap-6 items-center justify-center flex-1">
-                {['About', 'Chapter', 'Events', 'Contributors', 'Contact'].map((link) => (
+                {['About', /* 'Chapter', */ 'Events', 'Contributors', 'Contact'].map((link) => (
                   <MobileFlipLink key={link} href={`/${link.toLowerCase()}`} onClick={() => setIsOpen(false)}>
                     {link}
                   </MobileFlipLink>

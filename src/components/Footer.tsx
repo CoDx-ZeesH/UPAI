@@ -12,7 +12,7 @@ export default function Footer() {
         <div className="border-r lg:border-r border-b lg:border-b-0 border-grid p-8 lg:p-10 flex flex-col justify-start">
           <h3 className="font-mono text-[10px] uppercase text-gray-500 mb-6 tracking-widest font-bold">Ecosystem</h3>
           <div className="flex flex-col gap-3 font-mono text-sm font-bold text-black uppercase tracking-tight">
-            <Link href="/products" className="hover:text-primary transition-colors">Products</Link>
+            {/* <Link href="/products" className="hover:text-primary transition-colors">Products</Link> */}
             {/* <Link href="/contributors" className="hover:text-primary transition-colors">Contributors</Link> */}
             <Link href="/contact" className="hover:text-primary transition-colors">Contact</Link>
             {/* <a href="#" className="hover:text-primary transition-colors">UPAI AI</a>
@@ -26,8 +26,8 @@ export default function Footer() {
           <div className="flex flex-col gap-3 font-mono text-sm font-bold text-gray-600 uppercase tracking-tight">
             <Link href="/" className="hover:text-primary transition-colors">Home</Link>
             <Link href="/about" className="hover:text-primary transition-colors">About</Link>
-            <Link href="/team" className="hover:text-primary transition-colors">Team</Link>
-            <Link href="/chapter" className="hover:text-primary transition-colors">Chapters</Link>
+            {/* <Link href="/team" className="hover:text-primary transition-colors">Team</Link>
+            <Link href="/chapter" className="hover:text-primary transition-colors">Chapters</Link> */}
             <Link href="/events" className="hover:text-primary transition-colors">Events</Link>
           </div>
         </div>
